@@ -25,6 +25,43 @@ export const site = {
       { label: "Approche", value: 100, suffix: "% transparente" }
     ]
   },
+  beta: {
+    delayMs: 8000,
+    eyebrow: "Invitation bêta fermée",
+    title: "Testez Soccer Pronos en All Access pendant 1 mois offert",
+    subtitle:
+      "On ouvre un petit nombre de places pour recueillir des retours concrets avant l’ouverture publique. En candidatant, tu t’engages à partager un retour d’expérience neutre et utile afin d’améliorer le projet.",
+    badge: "1 mois All Access offert",
+    currentTesters: 8,
+    totalTesterPlaces: 50,
+    feedbackCommitment:
+      "Le retour d’expérience est nécessaire pour participer à la bêta fermée : il doit rester neutre, factuel et utile. L’accès test concerne les contenus premium Discord, sans paiement sur le site.",
+    accessNote:
+      "All Access est offert automatiquement pendant la bêta fermée. Le choix est appliqué par défaut pour te permettre de tester l’ensemble de l’expérience.",
+    submitCta: "Candidater à la bêta",
+    laterCta: "Plus tard",
+    unavailable:
+      "Candidatures bientôt disponibles : l’endpoint de formulaire n’est pas encore configuré.",
+    success:
+      "Candidature reçue. Si ton profil correspond à la bêta fermée, la réponse sera envoyée par email ou Discord.",
+    fields: {
+      name: "Nom",
+      email: "Email",
+      discord: "Pseudo Discord",
+      competitions: "Accès bêta proposé",
+      usage: "Ton usage actuel",
+      expectations: "Ce qui t’intéresse",
+      message: "Besoin, motivation ou retour attendu"
+    },
+    competitions: ["All Access", "Compétition unique"],
+    usages: ["Observateur", "Occasionnel", "Régulier"],
+    expectations: [
+      "Analyses statistiques détaillées",
+      "Modèle prédictif 1X2",
+      "Modèle prédictif Over/Under 2.5",
+      "Échange communautaire"
+    ]
+  },
   sections: {
     problem: {
       eyebrow: "Le problème",

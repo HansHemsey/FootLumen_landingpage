@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import BetaTesterModal from "../components/BetaTesterModal";
 import GradientBackground from "../components/GradientBackground";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
@@ -18,7 +20,36 @@ import Solution from "../sections/Solution";
 import WhyDiscord from "../sections/WhyDiscord";
 import WorldCup2026 from "../sections/WorldCup2026";
 
+const betaSubmittedStorageKey = "soccer-pronos-beta-submitted";
+const betaDismissedSessionKey = "soccer-pronos-beta-dismissed-session";
+
 export default function HomePage() {
+  const [betaModalOpen, setBetaModalOpen] = useState(false);
+
+  useEffect(() => {
+    const alreadySubmitted = window.localStorage.getItem(betaSubmittedStorageKey) === "true";
+    const dismissedThisSession = window.sessionStorage.getItem(betaDismissedSessionKey) === "true";
+
+    if (alreadySubmitted || dismissedThisSession) {
+      return undefined;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setBetaModalOpen(true);
+    }, site.beta.delayMs);
+
+    return () => window.clearTimeout(timeout);
+  }, []);
+
+  function closeBetaModal() {
+    window.sessionStorage.setItem(betaDismissedSessionKey, "true");
+    setBetaModalOpen(false);
+  }
+
+  function markBetaSubmitted() {
+    window.localStorage.setItem(betaSubmittedStorageKey, "true");
+  }
+
   return (
     <>
       <Seo title={site.seo.title} description={site.seo.description} />
@@ -41,6 +72,7 @@ export default function HomePage() {
         <FinalCTA />
       </main>
       <Footer />
+      <BetaTesterModal open={betaModalOpen} onClose={closeBetaModal} onSubmitted={markBetaSubmitted} />
     </>
   );
 }

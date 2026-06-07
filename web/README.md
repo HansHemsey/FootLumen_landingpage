@@ -23,12 +23,20 @@ npm install
 Créer un fichier `.env` à partir de `.env.example`.
 
 ```env
-VITE_STRIPE_COMPETITION_URL=https://example.com/stripe-competition
 VITE_STRIPE_ALL_ACCESS_URL=https://example.com/stripe-all-access
 VITE_DISCORD_INVITE_URL=https://discord.gg/example
+VITE_STRIPE_WORLD_CUP_2026_URL=https://example.com/stripe-world-cup-2026
+VITE_STRIPE_LIGUE_1_URL=https://example.com/stripe-ligue-1
+VITE_STRIPE_PREMIER_LEAGUE_URL=https://example.com/stripe-premier-league
+VITE_STRIPE_LIGA_URL=https://example.com/stripe-liga
+VITE_STRIPE_BUNDESLIGA_URL=https://example.com/stripe-bundesliga
+VITE_STRIPE_SERIE_A_URL=https://example.com/stripe-serie-a
+VITE_BETA_FORM_ENDPOINT=https://example.com/beta-form-endpoint
 ```
 
-Les liens sont lus dans `src/config/links.ts`. Si une variable est absente, les CTA reviennent vers `#pricing` ou `#discord`.
+Les liens sont lus dans `src/config/links.ts`. Si une variable est absente, les CTA reviennent vers `#pricing` ou `#discord`. L’offre Compétition unique ouvre une modale listant les compétitions couvertes, chaque bouton utilisant son URL Stripe dédiée.
+
+`VITE_BETA_FORM_ENDPOINT` doit pointer vers un service formulaire public compatible `POST` JSON. Si la variable est vide, la popup bêta reste visible mais l’envoi est désactivé avec un message d’attente.
 
 ## Commandes
 

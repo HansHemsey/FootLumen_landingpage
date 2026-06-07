@@ -14,6 +14,7 @@ type PricingCardProps = {
   variant: "free" | "standard" | "featured";
   icon: ElementType;
   badge?: string;
+  onAction?: () => void;
 };
 
 const styles = {
@@ -32,7 +33,8 @@ export default function PricingCard({
   href,
   variant,
   icon: Icon,
-  badge
+  badge,
+  onAction
 }: PricingCardProps) {
   const featured = variant === "featured";
 
@@ -71,9 +73,20 @@ export default function PricingCard({
         ))}
       </ul>
 
-      <ButtonLink href={href} variant={featured ? "dark" : "secondary"} className="mt-7 w-full" aria-label={cta}>
-        {cta}
-      </ButtonLink>
+      {onAction ? (
+        <button
+          type="button"
+          className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lift transition duration-200 hover:-translate-y-0.5 hover:border-signal-cyan hover:bg-white"
+          onClick={onAction}
+          aria-label={cta}
+        >
+          {cta}
+        </button>
+      ) : (
+        <ButtonLink href={href} variant={featured ? "dark" : "secondary"} className="mt-7 w-full" aria-label={cta}>
+          {cta}
+        </ButtonLink>
+      )}
     </motion.article>
   );
 }
