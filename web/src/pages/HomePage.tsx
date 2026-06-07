@@ -1,0 +1,37 @@
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+import AnalysisExamples from "../sections/AnalysisExamples";
+import FAQ from "../sections/FAQ";
+import Features from "../sections/Features";
+import FinalCTA from "../sections/FinalCTA";
+import Hero from "../sections/Hero";
+import HowItWorks from "../sections/HowItWorks";
+import NoBetTransparency from "../sections/NoBetTransparency";
+import PositioningProof from "../sections/PositioningProof";
+import Pricing from "../sections/Pricing";
+import ResponsibleGaming from "../sections/ResponsibleGaming";
+import WhyDiscord from "../sections/WhyDiscord";
+import WorldCup2026 from "../sections/WorldCup2026";
+
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <PositioningProof />
+        <HowItWorks />
+        <WhyDiscord />
+        <Features />
+        <WorldCup2026 />
+        <AnalysisExamples />
+        <NoBetTransparency />
+        <Pricing />
+        <FAQ />
+        <ResponsibleGaming />
+        <FinalCTA />
+      </main>
+      <Footer />
+    </>
+  );
+}
