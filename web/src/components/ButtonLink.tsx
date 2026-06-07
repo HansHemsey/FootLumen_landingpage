@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { trackEvent, type TrackingEvent } from "../analytics/tracking";
 import { isExternalUrl } from "../config/links";
 
 type ButtonLinkProps = {
@@ -8,6 +9,7 @@ type ButtonLinkProps = {
   variant?: "primary" | "secondary" | "ghost" | "dark";
   icon?: ReactNode;
   className?: string;
+  trackingEvent?: TrackingEvent;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "children" | "className">;
 
 const variants = {
@@ -19,7 +21,7 @@ const variants = {
   dark: "bg-signal-cyan text-[#0A244A] shadow-glow hover:-translate-y-0.5 hover:bg-[#27C77A]"
 };
 
-export default function ButtonLink({ children, href, variant = "primary", icon, className = "", ...props }: ButtonLinkProps) {
+export default function ButtonLink({ children, href, variant = "primary", icon, className = "", trackingEvent, onClick, ...props }: ButtonLinkProps) {
   const external = isExternalUrl(href);
 
   return (
@@ -28,6 +30,14 @@ export default function ButtonLink({ children, href, variant = "primary", icon, 
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-extrabold transition duration-200 ${variants[variant]} ${className}`}
       target={external ? "_blank" : props.target}
       rel={external ? "noopener noreferrer" : props.rel}
+      onClick={(event) => {
+        if (trackingEvent) {
+          trackEvent(trackingEvent, { href });
+        } else if (external) {
+          trackEvent("outbound_click", { href });
+        }
+        onClick?.(event);
+      }}
       {...props}
     >
       {icon}

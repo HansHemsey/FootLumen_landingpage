@@ -1,5 +1,4 @@
-import { useState } from "react";
-import CompetitionPickerModal from "../components/CompetitionPickerModal";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import PlanComparison from "../components/PlanComparison";
 import PricingCard from "../components/PricingCard";
 import ResponsibleNotice from "../components/ResponsibleNotice";
@@ -8,6 +7,9 @@ import Reveal from "../components/Reveal";
 import { pricingPlans } from "../config/content";
 import { linkOrFallback, links } from "../config/links";
 import { site } from "../config/site";
+import { trackEvent } from "../analytics/tracking";
+
+const CompetitionPickerModal = lazy(() => import("../components/CompetitionPickerModal"));
 
 function hrefForPlan(variant: "free" | "standard" | "featured") {
   if (variant === "free") return linkOrFallback(links.discordInvite, "#discord");
@@ -17,10 +19,31 @@ function hrefForPlan(variant: "free" | "standard" | "featured") {
 
 export default function Pricing() {
   const [competitionPickerOpen, setCompetitionPickerOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const trackedRef = useRef(false);
   const section = site.sections.pricing;
+
+  useEffect(() => {
+    if (!sectionRef.current || trackedRef.current) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !trackedRef.current) {
+          trackedRef.current = true;
+          trackEvent("pricing_view");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <SectionShell
+      ref={sectionRef}
       id="pricing"
       eyebrow={section.eyebrow}
       title={section.title}
@@ -44,7 +67,10 @@ export default function Pricing() {
             <PricingCard
               {...plan}
               href={hrefForPlan(plan.variant)}
-              onAction={plan.variant === "standard" ? () => setCompetitionPickerOpen(true) : undefined}
+              onAction={plan.variant === "standard" ? () => {
+                trackEvent("click_stripe_competition", { source: "pricing_card" });
+                setCompetitionPickerOpen(true);
+              } : undefined}
             />
           </Reveal>
         ))}
@@ -57,7 +83,11 @@ export default function Pricing() {
       <Reveal className="mx-auto mt-8 max-w-3xl">
         <ResponsibleNotice />
       </Reveal>
-      <CompetitionPickerModal open={competitionPickerOpen} onClose={() => setCompetitionPickerOpen(false)} />
+      {competitionPickerOpen ? (
+        <Suspense fallback={null}>
+          <CompetitionPickerModal open={competitionPickerOpen} onClose={() => setCompetitionPickerOpen(false)} />
+        </Suspense>
+      ) : null}
     </SectionShell>
   );
 }

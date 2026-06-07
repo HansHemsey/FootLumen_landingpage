@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
-import BetaTesterModal from "../components/BetaTesterModal";
+import { lazy, Suspense, useEffect, useState } from "react";
 import GradientBackground from "../components/GradientBackground";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import ScrollProgressBar from "../components/ScrollProgressBar";
-import Seo from "../components/Seo";
+import { trackEvent } from "../analytics/tracking";
 import { site } from "../config/site";
 import AnalysisExamples from "../sections/AnalysisExamples";
 import FAQ from "../sections/FAQ";
@@ -22,6 +21,7 @@ import WorldCup2026 from "../sections/WorldCup2026";
 
 const betaSubmittedStorageKey = "footlumen-beta-submitted";
 const betaDismissedSessionKey = "footlumen-beta-dismissed-session";
+const BetaTesterModal = lazy(() => import("../components/BetaTesterModal"));
 
 export default function HomePage() {
   const [betaModalOpen, setBetaModalOpen] = useState(false);
@@ -35,6 +35,7 @@ export default function HomePage() {
     }
 
     const timeout = window.setTimeout(() => {
+      trackEvent("beta_modal_open");
       setBetaModalOpen(true);
     }, site.beta.delayMs);
 
@@ -47,16 +48,16 @@ export default function HomePage() {
   }
 
   function markBetaSubmitted() {
+    trackEvent("beta_submit_success");
     window.localStorage.setItem(betaSubmittedStorageKey, "true");
   }
 
   return (
     <>
-      <Seo title={site.seo.title} description={site.seo.description} />
       <ScrollProgressBar />
       <GradientBackground />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <Problem />
         <Solution />
@@ -72,7 +73,11 @@ export default function HomePage() {
         <FinalCTA />
       </main>
       <Footer />
-      <BetaTesterModal open={betaModalOpen} onClose={closeBetaModal} onSubmitted={markBetaSubmitted} />
+      {betaModalOpen ? (
+        <Suspense fallback={null}>
+          <BetaTesterModal open={betaModalOpen} onClose={closeBetaModal} onSubmitted={markBetaSubmitted} />
+        </Suspense>
+      ) : null}
     </>
   );
 }

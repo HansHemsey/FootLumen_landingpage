@@ -42,8 +42,9 @@ export default function PrivacyPage() {
       <section>
         <h2 className="text-xl font-black text-slate-950">Cookies et analytics</h2>
         <p className="mt-3">
-          Aucun outil d’analytics n’est configuré par défaut dans ce projet. Si une mesure d’audience ou un outil de suivi est ajouté plus
-          tard, cette page devra être mise à jour avant diffusion.
+          Aucun outil d’analytics n’est activé par défaut. Le projet prévoit uniquement une option de mesure légère via Plausible si
+          `VITE_ANALYTICS_ENABLED` est activé au build. Cette mesure sert à comprendre les pages vues et les clics principaux, sans suivi
+          publicitaire invasif.
         </p>
       </section>
 
