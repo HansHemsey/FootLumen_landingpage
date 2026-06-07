@@ -32,7 +32,7 @@ export const site = {
     subtitle:
       "On ouvre un petit nombre de places pour recueillir des retours concrets avant l’ouverture publique. En candidatant, tu t’engages à partager un retour d’expérience neutre et utile afin d’améliorer le projet.",
     badge: "Invitation bêta fermée",
-    currentTesters: 38,
+    currentTesters: 2,
     totalTesterPlaces: 50,
     feedbackCommitment:
       "Le retour d’expérience est nécessaire pour participer à la bêta fermée : il doit rester neutre, factuel et utile. L’accès test concerne les contenus premium Discord, sans paiement sur le site.",
