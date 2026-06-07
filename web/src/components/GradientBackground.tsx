@@ -1,9 +1,9 @@
 export default function GradientBackground() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute left-[-8rem] top-[-10rem] h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl" />
-      <div className="absolute right-[-10rem] top-16 h-[28rem] w-[28rem] rounded-full bg-cyan-200/35 blur-3xl" />
-      <div className="absolute bottom-[-12rem] left-1/3 h-[30rem] w-[30rem] rounded-full bg-blue-200/22 blur-3xl" />
+      <div className="absolute left-[-12rem] top-[-4rem] h-44 w-[42rem] -rotate-12 bg-gradient-to-r from-emerald-200/30 via-cyan-100/24 to-transparent blur-3xl" />
+      <div className="absolute right-[-14rem] top-28 h-52 w-[48rem] rotate-12 bg-gradient-to-r from-transparent via-blue-200/28 to-emerald-100/22 blur-3xl" />
+      <div className="absolute bottom-[-7rem] left-1/4 h-40 w-[52rem] -rotate-6 bg-gradient-to-r from-cyan-100/20 via-blue-100/22 to-transparent blur-3xl" />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { Bell, LockKeyhole, MessageCircle } from "lucide-react";
+import DiscordChannelPreview from "../components/DiscordChannelPreview";
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
 import { discordHighlights } from "../config/content";
@@ -37,6 +38,9 @@ export default function WhyDiscord() {
         </Reveal>
 
         <div className="grid gap-4">
+          <Reveal>
+            <DiscordChannelPreview />
+          </Reveal>
           {discordHighlights.map((item, index) => (
             <Reveal key={item.label} delay={index * 0.08} className="subtle-card rounded-lg p-5">
               <div className="flex items-start gap-4">

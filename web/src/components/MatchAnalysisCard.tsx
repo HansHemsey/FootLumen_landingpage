@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Activity, BadgeCheck, Info, ShieldAlert } from "lucide-react";
+import ConfidenceMeter from "./ConfidenceMeter";
 
 type MatchAnalysisCardProps = {
   match: string;
@@ -20,7 +21,7 @@ export default function MatchAnalysisCard({
   tags,
   note
 }: MatchAnalysisCardProps) {
-  const tone = confidence >= 70 ? "bg-pitch-500" : confidence >= 62 ? "bg-signal-cyan" : "bg-signal-amber";
+  const tone = confidence >= 70 ? "green" : confidence >= 62 ? "blue" : "amber";
 
   return (
     <motion.article
@@ -40,19 +41,7 @@ export default function MatchAnalysisCard({
 
       <div className="mt-6 space-y-4">
         <div>
-          <div className="mb-2 flex items-center justify-between text-sm font-bold text-slate-600">
-            <span>Confiance</span>
-            <span>{confidence} %</span>
-          </div>
-          <div className="h-3 overflow-hidden rounded-lg bg-slate-100">
-            <motion.div
-              className={`h-full rounded-lg ${tone}`}
-              initial={{ width: 0 }}
-              whileInView={{ width: `${confidence}%` }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            />
-          </div>
+          <ConfidenceMeter value={confidence} tone={tone} />
         </div>
 
         <div className="grid gap-3 text-sm">

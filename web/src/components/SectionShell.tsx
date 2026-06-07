@@ -12,7 +12,7 @@ type SectionShellProps = {
 
 const toneClass = {
   default: "",
-  soft: "bg-white/45",
+  soft: "bg-white/[0.45]",
   white: "bg-white/70"
 };
 

@@ -9,7 +9,7 @@ export default function Navbar() {
   const discordHref = linkOrFallback(links.discordInvite, "/#discord");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/70 bg-white/78 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/70 bg-white/[0.78] backdrop-blur-xl">
       <nav className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
         <a href="/" className="flex items-center gap-3 font-black text-slate-950">
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-950 text-white shadow-glow">

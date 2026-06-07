@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Trophy } from "lucide-react";
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
+import WorldCupComboMock from "../components/WorldCupComboMock";
 import { worldCupBullets, worldCupMoments } from "../config/content";
 import { site } from "../config/site";
 
@@ -34,7 +35,8 @@ export default function WorldCup2026() {
         </Reveal>
 
         <Reveal className="rounded-lg border border-slate-200 bg-slate-950 p-6 text-white shadow-glow">
-          <div className="space-y-5">
+          <WorldCupComboMock />
+          <div className="mt-6 space-y-5">
             {worldCupMoments.map((moment, index) => (
               <div key={moment} className="flex items-center gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-black">

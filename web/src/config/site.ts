@@ -12,6 +12,7 @@ export const site = {
   hero: {
     badge: "Discord-first, data-driven, transparent",
     title: "Des analyses football probabilistes, directement sur Discord.",
+    dynamicWords: ["Prédictions", "Combinés", "No Bet", "Confiance", "Discord"],
     subtitle:
       "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul, sans promesse de résultat.",
     primaryCta: "Rejoindre le Discord gratuit",
@@ -84,19 +85,19 @@ export const site = {
         "La landing ne gère ni paiement direct ni accès automatique. Elle présente l’offre et redirige vers Discord ou Stripe selon le CTA.",
       steps: [
         {
-          title: "Les matchs sont filtrés",
+          title: "Les matchs sont analysés",
           text: "La compétition, le calendrier, la dynamique des équipes et le contexte du match servent de premier filtre."
         },
         {
-          title: "Les signaux sont comparés",
+          title: "Les signaux sont filtrés",
           text: "1X2, Over/Under 2.5, marché, forme récente et informations disponibles sont croisés avant publication."
         },
         {
-          title: "La confiance est qualifiée",
+          title: "Les contenus sont publiés sur Discord",
           text: "La publication indique pourquoi le signal est retenu, surveillé ou écarté."
         },
         {
-          title: "Discord centralise la diffusion",
+          title: "Le suivi est mis à jour",
           text: "Les abonnés consultent les analyses dans les canaux premium correspondant à leur offre."
         }
       ]
@@ -250,7 +251,8 @@ export const site = {
             "Idéal pour suivre un championnat ou la CDM 2026"
           ],
           cta: "Choisir Compétition unique",
-          variant: "standard" as const
+          variant: "standard" as const,
+          badge: "Idéal CDM 2026"
         },
         {
           name: "All Access",
@@ -266,7 +268,8 @@ export const site = {
             "Adapté si vous suivez plusieurs compétitions"
           ],
           cta: "Choisir All Access",
-          variant: "featured" as const
+          variant: "featured" as const,
+          badge: "Le plus complet"
         }
       ],
       comparison: [

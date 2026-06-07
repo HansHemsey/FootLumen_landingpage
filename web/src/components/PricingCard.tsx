@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import ButtonLink from "./ButtonLink";
 
@@ -12,11 +13,12 @@ type PricingCardProps = {
   href: string;
   variant: "free" | "standard" | "featured";
   icon: ElementType;
+  badge?: string;
 };
 
 const styles = {
-  free: "border-slate-200 bg-white/78",
-  standard: "border-cyan-200 bg-white/86",
+  free: "border-slate-200 bg-white/[0.78]",
+  standard: "border-cyan-200 bg-white/[0.86]",
   featured: "border-blue-300 bg-slate-950 text-white shadow-glow"
 };
 
@@ -29,18 +31,26 @@ export default function PricingCard({
   cta,
   href,
   variant,
-  icon: Icon
+  icon: Icon,
+  badge
 }: PricingCardProps) {
   const featured = variant === "featured";
 
   return (
-    <article className={`flex h-full flex-col rounded-lg border p-6 shadow-lift ${styles[variant]}`}>
+    <motion.article
+      className={`relative flex h-full flex-col overflow-hidden rounded-lg border p-6 shadow-lift transition-colors ${styles[variant]}`}
+      whileHover={{ y: -8, scale: featured ? 1.015 : 1.01 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+    >
+      {featured ? <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 via-blue-400 to-emerald-300" /> : null}
       <div className="flex items-center justify-between gap-4">
-        <div className={`rounded-lg p-3 ${featured ? "bg-white/12 text-cyan-100" : "bg-blue-50 text-signal-blue"}`}>
+        <div className={`rounded-lg p-3 ${featured ? "bg-white/[0.12] text-cyan-100" : "bg-blue-50 text-signal-blue"}`}>
           <Icon className="h-6 w-6" aria-hidden="true" />
         </div>
-        {featured ? (
-          <span className="rounded-lg bg-cyan-300 px-3 py-1 text-xs font-black uppercase text-slate-950">Populaire</span>
+        {badge ? (
+          <span className={`rounded-lg px-3 py-1 text-xs font-black uppercase ${featured ? "bg-cyan-300 text-slate-950" : "bg-emerald-100 text-emerald-800"}`}>
+            {badge}
+          </span>
         ) : null}
       </div>
 
@@ -61,9 +71,9 @@ export default function PricingCard({
         ))}
       </ul>
 
-      <ButtonLink href={href} variant={featured ? "dark" : "secondary"} className="mt-7 w-full">
+      <ButtonLink href={href} variant={featured ? "dark" : "secondary"} className="mt-7 w-full" aria-label={cta}>
         {cta}
       </ButtonLink>
-    </article>
+    </motion.article>
   );
 }
