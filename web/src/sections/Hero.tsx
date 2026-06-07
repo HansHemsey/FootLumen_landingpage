@@ -84,10 +84,13 @@ export default function Hero() {
 
           <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
             {heroStats.map((stat) => (
-              <div key={stat.label} className="data-panel rounded-lg p-4">
-                <p className="text-3xl font-black text-slate-950 sm:text-4xl">
-                  <AnimatedNumber value={stat.value} suffix={stat.suffix} />
-                </p>
+              <div key={stat.label} className="data-panel min-w-0 rounded-lg p-4">
+                <div className="text-3xl font-black leading-tight text-slate-950 sm:text-4xl">
+                  <AnimatedNumber value={stat.value} suffix={stat.suffix === "% transparente" ? "%" : stat.suffix} />
+                  {stat.suffix === "% transparente" ? (
+                    <span className="mt-1 block break-words text-base leading-tight sm:text-lg">transparente</span>
+                  ) : null}
+                </div>
                 <p className="mt-1 text-sm font-bold text-slate-500">{stat.label}</p>
               </div>
             ))}
