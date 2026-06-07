@@ -11,7 +11,7 @@ function Value({ enabled }: { enabled: boolean }) {
 
 export default function PlanComparison() {
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white/[0.82] shadow-lift">
+    <div className="data-panel overflow-hidden rounded-lg">
       <div className="grid grid-cols-[1.45fr_0.8fr_0.9fr_0.9fr] gap-0 border-b border-slate-200 bg-slate-950 px-4 py-4 text-xs font-black uppercase text-white sm:text-sm">
         <span>Comparatif</span>
         <span className="text-center">Gratuit</span>

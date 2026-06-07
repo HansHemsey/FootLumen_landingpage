@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://soccer-pronos.example/</loc>
+    <loc>https://footlumen.example/</loc>
   </url>
   <url>
-    <loc>https://soccer-pronos.example/conditions</loc>
+    <loc>https://footlumen.example/conditions</loc>
   </url>
   <url>
-    <loc>https://soccer-pronos.example/confidentialite</loc>
+    <loc>https://footlumen.example/confidentialite</loc>
   </url>
   <url>
-    <loc>https://soccer-pronos.example/jeu-responsable</loc>
+    <loc>https://footlumen.example/jeu-responsable</loc>
   </url>
   <url>
-    <loc>https://soccer-pronos.example/mentions-legales</loc>
+    <loc>https://footlumen.example/mentions-legales</loc>
+  </url>
+  <url>
+    <loc>https://footlumen.example/contact</loc>
   </url>
 </urlset>

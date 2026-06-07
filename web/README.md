@@ -1,6 +1,6 @@
-# Soccer Pronos Web Landing
+# FootLumen Web Landing
 
-Landing page statique pour présenter Soccer Pronos, rejoindre le Discord gratuit et rediriger vers les abonnements Stripe existants.
+Landing page statique pour présenter FootLumen, rejoindre le Discord gratuit et rediriger vers les abonnements Stripe existants.
 
 ## Stack
 
@@ -32,11 +32,14 @@ VITE_STRIPE_LIGA_URL=https://example.com/stripe-liga
 VITE_STRIPE_BUNDESLIGA_URL=https://example.com/stripe-bundesliga
 VITE_STRIPE_SERIE_A_URL=https://example.com/stripe-serie-a
 VITE_BETA_FORM_ENDPOINT=https://example.com/beta-form-endpoint
+VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/xvznkwjl
 ```
 
 Les liens sont lus dans `src/config/links.ts`. Si une variable est absente, les CTA reviennent vers `#pricing` ou `#discord`. L’offre Compétition unique ouvre une modale listant les compétitions couvertes, chaque bouton utilisant son URL Stripe dédiée.
 
 `VITE_BETA_FORM_ENDPOINT` doit pointer vers un service formulaire public compatible `POST` JSON. Si la variable est vide, la popup bêta reste visible mais l’envoi est désactivé avec un message d’attente.
+
+`VITE_CONTACT_FORM_ENDPOINT` alimente la page `/contact`. Si la variable est absente, le site utilise l’endpoint Formspree public configuré dans `src/config/links.ts`.
 
 ## Commandes
 
@@ -55,6 +58,7 @@ npm run lint:copy
 - `/confidentialite` et `/privacy` : confidentialité
 - `/jeu-responsable` et `/responsible-gambling` : jeu responsable
 - `/mentions-legales` : mentions légales à compléter avant production
+- `/contact` : formulaire de contact envoyé via Formspree
 
 ## SEO
 
@@ -63,11 +67,14 @@ Les balises principales sont dans `index.html`. Les pages React mettent aussi à
 Fichiers publics :
 
 - `public/favicon.svg`
+- `public/favicon.ico`
 - `public/og-image.png`
+- `public/site.webmanifest`
+- `public/brand/` : logos, symbole, bannières Discord et icônes FootLumen
 - `public/robots.txt`
 - `public/sitemap.xml`
 
-Le fichier `sitemap.xml` utilise un domaine placeholder `https://soccer-pronos.example`. Remplacer ce domaine par le domaine final avant la mise en production.
+Le fichier `sitemap.xml` utilise un domaine placeholder `https://footlumen.example`. Remplacer ce domaine par le domaine final avant la mise en production.
 
 ## Déploiement statique VPS
 
@@ -82,7 +89,7 @@ Servir le dossier `dist/` avec Nginx ou Caddy.
 Nginx :
 
 ```nginx
-root /var/www/soccer-pronos/dist;
+root /var/www/footlumen/dist;
 index index.html;
 
 location / {
@@ -93,7 +100,7 @@ location / {
 Caddy :
 
 ```caddyfile
-root * /var/www/soccer-pronos/dist
+root * /var/www/footlumen/dist
 try_files {path} /index.html
 file_server
 ```

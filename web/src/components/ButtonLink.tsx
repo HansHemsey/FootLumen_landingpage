@@ -12,11 +12,11 @@ type ButtonLinkProps = {
 
 const variants = {
   primary:
-    "bg-slate-950 text-white shadow-glow hover:-translate-y-0.5 hover:bg-slate-800 focus-visible:outline-signal-blue",
+    "bg-signal-blue text-white shadow-glow hover:-translate-y-0.5 hover:bg-[#0A244A] focus-visible:outline-signal-cyan",
   secondary:
-    "border border-slate-200 bg-white/80 text-slate-950 shadow-lift hover:-translate-y-0.5 hover:border-signal-cyan hover:bg-white",
+    "border border-cyan-100 bg-white/80 text-signal-blue shadow-lift hover:-translate-y-0.5 hover:border-signal-cyan hover:bg-white",
   ghost: "border border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950",
-  dark: "bg-signal-blue text-white shadow-glow hover:-translate-y-0.5 hover:bg-blue-700"
+  dark: "bg-signal-cyan text-[#0A244A] shadow-glow hover:-translate-y-0.5 hover:bg-[#27C77A]"
 };
 
 export default function ButtonLink({ children, href, variant = "primary", icon, className = "", ...props }: ButtonLinkProps) {

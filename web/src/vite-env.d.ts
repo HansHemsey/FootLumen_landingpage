@@ -10,4 +10,5 @@ interface ImportMetaEnv {
   readonly VITE_STRIPE_BUNDESLIGA_URL?: string;
   readonly VITE_STRIPE_SERIE_A_URL?: string;
   readonly VITE_BETA_FORM_ENDPOINT?: string;
+  readonly VITE_CONTACT_FORM_ENDPOINT?: string;
 }

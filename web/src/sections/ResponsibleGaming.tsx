@@ -15,10 +15,10 @@ export default function ResponsibleGaming() {
       description={section.description}
       tone="soft"
     >
-      <Reveal className="mx-auto max-w-5xl rounded-lg border border-slate-200 bg-white/[0.82] p-6 shadow-lift">
+      <Reveal className="data-panel mx-auto max-w-5xl rounded-lg p-6">
         <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-emerald-100 text-pitch-700">
+            <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-slate-950 text-cyan-200">
               <HeartHandshake className="h-8 w-8" aria-hidden="true" />
             </div>
             <div>

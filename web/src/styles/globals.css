@@ -5,8 +5,8 @@
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f7fbff;
-  color: #0f172a;
+  background: #f6faff;
+  color: #123b73;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -26,9 +26,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at 14% 8%, rgba(34, 197, 94, 0.18), transparent 26rem),
-    radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.18), transparent 24rem),
-    linear-gradient(135deg, #f7fbff 0%, #eef7ff 48%, #f2fff7 100%);
+    linear-gradient(110deg, rgba(39, 199, 122, 0.10) 0 1px, transparent 1px 18%),
+    linear-gradient(135deg, #f8fcff 0%, #eef8ff 42%, #f3fff8 100%);
 }
 
 body::before {
@@ -38,8 +37,9 @@ body::before {
   pointer-events: none;
   content: "";
   background-image:
-    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 197, 94, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(18, 59, 115, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39, 199, 122, 0.08) 1px, transparent 1px),
+    linear-gradient(120deg, transparent 0 46%, rgba(34, 199, 232, 0.08) 46% 46.4%, transparent 46.4% 100%);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent 92%);
 }
@@ -57,7 +57,7 @@ a {
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.42);
+  outline: 3px solid rgba(34, 199, 232, 0.46);
   outline-offset: 3px;
 }
 
@@ -81,10 +81,10 @@ summary:focus-visible {
 
 .pitch-lines {
   background:
-    linear-gradient(90deg, transparent 49.7%, rgba(34, 197, 94, 0.36) 49.7%, rgba(34, 197, 94, 0.36) 50.3%, transparent 50.3%),
-    radial-gradient(circle at center, transparent 0 18%, rgba(34, 197, 94, 0.34) 18.4% 19.3%, transparent 19.7%),
-    linear-gradient(rgba(34, 197, 94, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+    linear-gradient(90deg, transparent 49.7%, rgba(39, 199, 122, 0.36) 49.7%, rgba(39, 199, 122, 0.36) 50.3%, transparent 50.3%),
+    radial-gradient(circle at center, transparent 0 18%, rgba(39, 199, 122, 0.34) 18.4% 19.3%, transparent 19.7%),
+    linear-gradient(rgba(39, 199, 122, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 59, 115, 0.12) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
 }
 
@@ -102,6 +102,117 @@ summary:focus-visible {
   background-size: 8px 8px;
 }
 
+.stadium-grid {
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(34, 199, 232, 0.10), transparent 42%, rgba(39, 199, 122, 0.10));
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+
+.pitch-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(39, 199, 122, 0.22);
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(39, 199, 122, 0.48) 49.7%, rgba(39, 199, 122, 0.48) 50.3%, transparent 50.3%),
+    radial-gradient(circle at center, transparent 0 17%, rgba(39, 199, 122, 0.44) 17.4% 18.4%, transparent 18.8%),
+    linear-gradient(rgba(39, 199, 122, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 59, 115, 0.10) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(240, 253, 244, 0.94), rgba(236, 253, 245, 0.72));
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px, 100% 100%;
+}
+
+.pitch-map::before,
+.pitch-map::after {
+  position: absolute;
+  top: 28%;
+  bottom: 28%;
+  width: 18%;
+  border: 1px solid rgba(39, 199, 122, 0.38);
+  content: "";
+}
+
+.pitch-map::before {
+  left: 0;
+  border-left: 0;
+}
+
+.pitch-map::after {
+  right: 0;
+  border-right: 0;
+}
+
+.data-panel {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.86)),
+    linear-gradient(90deg, rgba(34, 199, 232, 0.10), rgba(39, 199, 122, 0.08));
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.10);
+}
+
+.dark-data-panel {
+  border: 1px solid rgba(34, 199, 232, 0.20);
+  background:
+    linear-gradient(135deg, rgba(18, 59, 115, 0.99), rgba(10, 36, 74, 0.94)),
+    linear-gradient(90deg, rgba(34, 199, 232, 0.22), rgba(39, 199, 122, 0.16));
+  box-shadow: 0 22px 70px rgba(18, 59, 115, 0.20);
+}
+
+.match-chip {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #334155;
+}
+
+.live-rail {
+  position: relative;
+}
+
+.live-rail::before {
+  position: absolute;
+  left: 1.15rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(18, 59, 115, 0), rgba(34, 199, 232, 0.72), rgba(39, 199, 122, 0));
+  content: "";
+}
+
+.signal-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.signal-line::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(34, 199, 232, 0.36), transparent);
+  animation: signal-scan 5.6s ease-in-out infinite;
+}
+
+@keyframes signal-scan {
+  0%,
+  28% {
+    transform: translateX(-100%);
+  }
+  68%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -110,5 +221,9 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .signal-line::after {
+    animation: none !important;
   }
 }

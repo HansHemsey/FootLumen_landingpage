@@ -6,20 +6,20 @@ export default {
     extend: {
       colors: {
         pitch: {
-          50: "#ecfdf4",
-          100: "#d2f9e1",
-          500: "#22c55e",
-          700: "#15803d"
+          50: "#ecfff6",
+          100: "#d7f9e9",
+          500: "#27C77A",
+          700: "#168a53"
         },
         signal: {
-          cyan: "#06b6d4",
-          blue: "#2563eb",
-          violet: "#7c3aed",
+          cyan: "#22C7E8",
+          blue: "#123B73",
+          violet: "#245b9e",
           amber: "#f59e0b"
         }
       },
       boxShadow: {
-        glow: "0 18px 60px rgba(37, 99, 235, 0.16)",
+        glow: "0 18px 60px rgba(34, 199, 232, 0.18)",
         lift: "0 14px 34px rgba(15, 23, 42, 0.10)"
       },
       fontFamily: {

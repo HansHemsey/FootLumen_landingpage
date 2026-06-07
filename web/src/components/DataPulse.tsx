@@ -34,7 +34,7 @@ export default function DataPulse({ className = "" }: DataPulseProps) {
       {points.map((point) => (
         <motion.span
           key={`${point.left}-${point.top}`}
-          className="absolute h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_18px_rgba(6,182,212,0.75)]"
+          className="absolute h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_18px_rgba(34,199,232,0.75)]"
           style={{ left: point.left, top: point.top }}
           animate={reducedMotion ? undefined : { scale: [1, 1.7, 1], opacity: [0.45, 1, 0.45] }}
           transition={{ duration: 2.8, delay: point.delay, repeat: Infinity, ease: "easeInOut" }}

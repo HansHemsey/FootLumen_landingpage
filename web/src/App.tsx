@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import ContactPage from "./pages/ContactPage";
 import HomePage from "./pages/HomePage";
 import LegalNoticePage from "./pages/LegalNoticePage";
 import PrivacyPage from "./pages/PrivacyPage";
@@ -7,6 +8,7 @@ import TermsPage from "./pages/TermsPage";
 
 const routes: Record<string, JSX.Element> = {
   "/": <HomePage />,
+  "/contact": <ContactPage />,
   "/mentions-legales": <LegalNoticePage />,
   "/confidentialite": <PrivacyPage />,
   "/privacy": <PrivacyPage />,

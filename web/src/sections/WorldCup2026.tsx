@@ -17,16 +17,16 @@ export default function WorldCup2026() {
       description={section.description}
       tone="white"
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-        <Reveal className="glass-panel rounded-lg p-6">
-          <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-slate-950 text-white shadow-glow">
+      <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+        <Reveal className="data-panel rounded-lg p-6">
+          <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-slate-950 text-cyan-200 shadow-glow">
             <Trophy className="h-7 w-7" aria-hidden="true" />
           </div>
           <h3 className="mt-6 text-2xl font-black text-slate-950">{section.cardTitle}</h3>
           <p className="mt-4 text-base leading-8 text-slate-600">{section.cardText}</p>
           <ul className="mt-5 grid gap-3 text-sm font-bold text-slate-700">
             {worldCupBullets.map((bullet) => (
-              <li key={bullet} className="flex gap-3">
+              <li key={bullet} className="flex gap-3 rounded-lg border border-slate-200 bg-white/[0.74] p-3">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pitch-700" aria-hidden="true" />
                 <span>{bullet}</span>
               </li>
@@ -34,7 +34,15 @@ export default function WorldCup2026() {
           </ul>
         </Reveal>
 
-        <Reveal className="rounded-lg border border-slate-200 bg-slate-950 p-6 text-white shadow-glow">
+        <Reveal className="dark-data-panel rounded-lg p-6 text-white">
+          <div className="mb-5 grid gap-3 sm:grid-cols-3">
+            {["Groupes", "Knockout", "Finale"].map((stage) => (
+              <div key={stage} className="rounded-lg border border-white/10 bg-white/[0.08] p-3">
+                <p className="text-xs font-black uppercase text-cyan-200">{stage}</p>
+                <p className="mt-1 text-sm font-bold text-slate-300">lecture contexte</p>
+              </div>
+            ))}
+          </div>
           <WorldCupComboMock />
           <div className="mt-6 space-y-5">
             {worldCupMoments.map((moment, index) => (

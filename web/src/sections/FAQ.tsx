@@ -15,12 +15,12 @@ export default function FAQ() {
       title={section.title}
       description={section.description}
     >
-      <div className="mx-auto grid max-w-4xl gap-4">
+      <div className="mx-auto grid max-w-5xl gap-4">
         {faqs.map((faq, index) => (
           <Reveal key={faq.question} delay={index * 0.04}>
             <motion.details
-              className="group rounded-lg border border-slate-200 bg-white/[0.82] p-5 shadow-lift"
-              whileHover={{ y: -3 }}
+              className="data-panel group rounded-lg p-5"
+              whileHover={{ x: 3 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-black text-slate-950">

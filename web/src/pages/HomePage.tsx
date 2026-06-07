@@ -20,8 +20,8 @@ import Solution from "../sections/Solution";
 import WhyDiscord from "../sections/WhyDiscord";
 import WorldCup2026 from "../sections/WorldCup2026";
 
-const betaSubmittedStorageKey = "soccer-pronos-beta-submitted";
-const betaDismissedSessionKey = "soccer-pronos-beta-dismissed-session";
+const betaSubmittedStorageKey = "footlumen-beta-submitted";
+const betaDismissedSessionKey = "footlumen-beta-dismissed-session";
 
 export default function HomePage() {
   const [betaModalOpen, setBetaModalOpen] = useState(false);

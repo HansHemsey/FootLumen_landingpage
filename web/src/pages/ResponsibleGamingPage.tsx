@@ -5,13 +5,13 @@ export default function ResponsibleGamingPage() {
     <LegalLayout
       eyebrow="Prévention"
       title="Jeu responsable"
-      description="Soccer Pronos parle d’analyse football probabiliste. Le contenu doit être consulté avec recul, modération et responsabilité."
+      description="FootLumen parle d’analyse football probabiliste. Le contenu doit être consulté avec recul, modération et responsabilité."
     >
       <section>
         <h2 className="text-xl font-black text-slate-950">Public majeur uniquement</h2>
         <p className="mt-3">
           Les contenus liés aux paris sportifs s’adressent uniquement aux personnes légalement autorisées à parier dans leur pays de résidence.
-          Les mineurs ne sont pas le public visé par Soccer Pronos.
+          Les mineurs ne sont pas le public visé par FootLumen.
         </p>
       </section>
 

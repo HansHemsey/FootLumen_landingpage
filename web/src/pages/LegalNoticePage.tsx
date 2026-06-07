@@ -24,7 +24,7 @@ export default function LegalNoticePage() {
       <section>
         <h2 className="text-xl font-black text-slate-950">Propriété intellectuelle</h2>
         <p className="mt-3">
-          Les textes, interfaces, visuels et éléments de marque Soccer Pronos sont protégés. Toute reproduction non autorisée est interdite.
+          Les textes, interfaces, visuels et éléments de marque FootLumen sont protégés. Toute reproduction non autorisée est interdite.
         </p>
       </section>
 

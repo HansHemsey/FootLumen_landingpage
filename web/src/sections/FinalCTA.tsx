@@ -1,4 +1,4 @@
-import { MessageCircle, Sparkles } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import ButtonLink from "../components/ButtonLink";
 import Reveal from "../components/Reveal";
 import { linkOrFallback, links } from "../config/links";
@@ -9,11 +9,11 @@ export default function FinalCTA() {
   const section = site.sections.finalCta;
 
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-16 text-white sm:py-20">
-      <div className="absolute inset-0 opacity-40 pitch-lines" />
+    <section className="dark-data-panel relative overflow-hidden py-16 text-white sm:py-20">
+      <div className="pitch-map absolute inset-6 opacity-20" />
       <Reveal className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-lg bg-white/10 text-cyan-100">
-          <Sparkles className="h-7 w-7" aria-hidden="true" />
+        <div className="mx-auto mb-5 flex items-center justify-center">
+          <img src="/brand/symbol-white.svg" alt="" className="h-20 w-20" aria-hidden="true" />
         </div>
         <h2 className="text-balance text-3xl font-black leading-tight sm:text-5xl">
           {section.title}

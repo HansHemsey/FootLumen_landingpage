@@ -5,13 +5,21 @@ export default function PrivacyPage() {
     <LegalLayout
       eyebrow="Données personnelles"
       title="Politique de confidentialité"
-      description="Cette page explique les données minimales liées à la landing, aux redirections externes et aux services utilisés autour de Soccer Pronos."
+      description="Cette page explique les données minimales liées à la landing, aux redirections externes et aux services utilisés autour de FootLumen."
     >
       <section>
         <h2 className="text-xl font-black text-slate-950">Données collectées par la landing</h2>
         <p className="mt-3">
           La landing est conçue comme un site statique de présentation. Elle ne crée pas de compte utilisateur, ne traite pas de paiement
-          et ne demande pas d’information personnelle directement dans son interface.
+          et collecte uniquement les informations envoyées volontairement via les formulaires de contact ou de candidature bêta.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-black text-slate-950">Formulaires</h2>
+        <p className="mt-3">
+          Les formulaires peuvent demander un nom, un email, un pseudo Discord, un sujet et un message. Les envois sont transmis via
+          Formspree afin de recevoir et traiter les demandes.
         </p>
       </section>
 
@@ -41,14 +49,14 @@ export default function PrivacyPage() {
 
       <section>
         <h2 className="text-xl font-black text-slate-950">Vente de données</h2>
-        <p className="mt-3">Soccer Pronos ne vend pas de données personnelles via cette landing.</p>
+        <p className="mt-3">FootLumen ne vend pas de données personnelles via cette landing.</p>
       </section>
 
       <section>
         <h2 className="text-xl font-black text-slate-950">Contact</h2>
         <p className="mt-3">
-          L’adresse de contact officielle doit être complétée avant la mise en production. Elle servira aux demandes liées aux données
-          personnelles, aux abonnements et aux informations légales.
+          Les demandes liées aux données personnelles, aux abonnements ou aux informations légales peuvent être envoyées depuis la page
+          contact du site.
         </p>
       </section>
     </LegalLayout>

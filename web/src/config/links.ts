@@ -9,7 +9,8 @@ type EnvUrlKey =
   | "VITE_STRIPE_LIGA_URL"
   | "VITE_STRIPE_BUNDESLIGA_URL"
   | "VITE_STRIPE_SERIE_A_URL"
-  | "VITE_BETA_FORM_ENDPOINT";
+  | "VITE_BETA_FORM_ENDPOINT"
+  | "VITE_CONTACT_FORM_ENDPOINT";
 
 function getEnvUrl(key: EnvUrlKey) {
   const value = env[key];
@@ -20,6 +21,7 @@ export const links = {
   stripeAllAccess: getEnvUrl("VITE_STRIPE_ALL_ACCESS_URL"),
   discordInvite: getEnvUrl("VITE_DISCORD_INVITE_URL"),
   betaFormEndpoint: getEnvUrl("VITE_BETA_FORM_ENDPOINT"),
+  contactFormEndpoint: linkOrFallback(getEnvUrl("VITE_CONTACT_FORM_ENDPOINT"), "https://formspree.io/f/xvznkwjl"),
   competitions: [
     {
       name: "Coupe du Monde 2026",
@@ -42,7 +44,7 @@ export const links = {
     {
       name: "Liga",
       shortName: "Liga",
-      description: "Analyses dédiées au championnat espagnol couvert par Soccer Pronos.",
+      description: "Analyses dédiées au championnat espagnol couvert par FootLumen.",
       url: getEnvUrl("VITE_STRIPE_LIGA_URL")
     },
     {

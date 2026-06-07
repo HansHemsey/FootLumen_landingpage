@@ -18,9 +18,9 @@ type PricingCardProps = {
 };
 
 const styles = {
-  free: "border-slate-200 bg-white/[0.78]",
-  standard: "border-cyan-200 bg-white/[0.86]",
-  featured: "border-blue-300 bg-slate-950 text-white shadow-glow"
+  free: "data-panel",
+  standard: "data-panel",
+  featured: "dark-data-panel text-white"
 };
 
 export default function PricingCard({
@@ -40,13 +40,13 @@ export default function PricingCard({
 
   return (
     <motion.article
-      className={`relative flex h-full flex-col overflow-hidden rounded-lg border p-6 shadow-lift transition-colors ${styles[variant]}`}
-      whileHover={{ y: -8, scale: featured ? 1.015 : 1.01 }}
+      className={`signal-line relative flex h-full flex-col overflow-hidden rounded-lg p-6 transition-colors ${styles[variant]}`}
+      whileHover={{ y: -5 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
     >
       {featured ? <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 via-blue-400 to-emerald-300" /> : null}
       <div className="flex items-center justify-between gap-4">
-        <div className={`rounded-lg p-3 ${featured ? "bg-white/[0.12] text-cyan-100" : "bg-blue-50 text-signal-blue"}`}>
+        <div className={`rounded-lg p-3 ${featured ? "bg-white/[0.12] text-cyan-100" : "bg-slate-950 text-cyan-200"}`}>
           <Icon className="h-6 w-6" aria-hidden="true" />
         </div>
         {badge ? (
@@ -59,9 +59,12 @@ export default function PricingCard({
       <h3 className={`mt-6 text-2xl font-black ${featured ? "text-white" : "text-slate-950"}`}>{name}</h3>
       <p className={`mt-3 min-h-16 text-sm leading-6 ${featured ? "text-slate-300" : "text-slate-600"}`}>{description}</p>
 
-      <div className="mt-6 flex items-end gap-2">
+      <div className={`mt-6 rounded-lg p-4 ${featured ? "border border-white/10 bg-white/[0.08]" : "border border-slate-200 bg-white/70"}`}>
+        <p className={`text-xs font-black uppercase ${featured ? "text-cyan-200" : "text-signal-blue"}`}>Pass d’accès</p>
+        <div className="mt-2 flex items-end gap-2">
         <span className={`text-4xl font-black ${featured ? "text-white" : "text-slate-950"}`}>{price}</span>
         <span className={`pb-1 text-sm font-bold ${featured ? "text-slate-300" : "text-slate-500"}`}>{cadence}</span>
+        </div>
       </div>
 
       <ul className="mt-6 flex-1 space-y-3">

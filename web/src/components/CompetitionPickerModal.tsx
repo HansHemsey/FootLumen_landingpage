@@ -36,7 +36,7 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
             aria-modal="true"
             aria-labelledby="competition-picker-title"
             aria-describedby="competition-picker-description"
-            className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 shadow-glow sm:p-6"
+            className="data-panel max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-lg p-5 sm:p-6"
             initial={{ opacity: 0, y: 28, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -45,7 +45,7 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-black uppercase text-signal-blue">Compétition unique</p>
+                <p className="text-sm font-black uppercase tracking-[0.16em] text-signal-blue">Compétition unique</p>
                 <h2 id="competition-picker-title" className="mt-2 text-3xl font-black text-slate-950">
                   Choisissez le championnat à suivre
                 </h2>
@@ -69,9 +69,9 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
                 const external = href.startsWith("http");
 
                 return (
-                  <article key={competition.name} className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+                  <article key={competition.name} className="signal-line rounded-lg border border-slate-200 bg-white/80 p-4">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-signal-blue">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-cyan-200">
                         <Trophy className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>

@@ -27,6 +27,17 @@ export default function Pricing() {
       description={section.description}
       tone="white"
     >
+      <Reveal className="mb-6 rounded-lg border border-cyan-100 bg-white/[0.76] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-black text-slate-950">Choix d’accès</p>
+          <div className="flex flex-wrap gap-2">
+            {["Discord gratuit", "1 compétition", "All Access"].map((item) => (
+              <span key={item} className="match-chip">{item}</span>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
       <div className="grid gap-5 lg:grid-cols-3">
         {pricingPlans.map((plan, index) => (
           <Reveal key={plan.name} delay={index * 0.07}>

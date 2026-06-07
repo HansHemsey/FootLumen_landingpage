@@ -5,12 +5,12 @@ export default function TermsPage() {
     <LegalLayout
       eyebrow="Cadre d’utilisation"
       title="Conditions d’utilisation"
-      description="Ces conditions résument le fonctionnement de Soccer Pronos : un service d’analyse football diffusé principalement sur Discord, avec des abonnements externes via Stripe."
+      description="Ces conditions résument le fonctionnement de FootLumen : un service d’analyse football diffusé principalement sur Discord, avec des abonnements externes via Stripe."
     >
       <section>
         <h2 className="text-xl font-black text-slate-950">Nature du service</h2>
         <p className="mt-3">
-          Soccer Pronos propose du contenu d’analyse football : lectures probabilistes, signaux de confiance, suivis de compétitions,
+          FootLumen propose du contenu d’analyse football : lectures probabilistes, signaux de confiance, suivis de compétitions,
           combinés éditoriaux et décisions No Bet. Le service ne constitue pas un conseil financier ni une incitation personnalisée.
         </p>
       </section>
@@ -50,7 +50,7 @@ export default function TermsPage() {
       <section>
         <h2 className="text-xl font-black text-slate-950">Évolution du service</h2>
         <p className="mt-3">
-          Soccer Pronos peut modifier ses formats, compétitions couvertes, canaux Discord, règles d’accès ou modalités de publication afin
+          FootLumen peut modifier ses formats, compétitions couvertes, canaux Discord, règles d’accès ou modalités de publication afin
           d’améliorer le service ou de l’adapter aux contraintes opérationnelles.
         </p>
       </section>
@@ -58,7 +58,7 @@ export default function TermsPage() {
       <section>
         <h2 className="text-xl font-black text-slate-950">Responsabilité</h2>
         <p className="mt-3">
-          L’utilisateur reste responsable de ses décisions, de son budget et de son usage des informations publiées. Soccer Pronos fournit
+          L’utilisateur reste responsable de ses décisions, de son budget et de son usage des informations publiées. FootLumen fournit
           un contenu informatif et analytique, sans prise en charge des pertes, choix personnels ou conséquences liées à une utilisation inadaptée.
         </p>
       </section>

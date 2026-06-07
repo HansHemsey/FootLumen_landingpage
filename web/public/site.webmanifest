@@ -1,0 +1,21 @@
+{
+  "name": "FootLumen",
+  "short_name": "FootLumen",
+  "description": "Éclaire le match par la data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6FAFF",
+  "theme_color": "#123B73",
+  "icons": [
+    {
+      "src": "/brand/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/app-icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

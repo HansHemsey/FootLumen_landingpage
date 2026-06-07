@@ -1,6 +1,6 @@
 export const site = {
-  name: "Soccer Pronos",
-  tagline: "Des analyses football probabilistes, directement sur Discord.",
+  name: "FootLumen",
+  tagline: "Éclaire le match par la data.",
   description:
     "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul et une communication responsable.",
   navItems: [
@@ -10,11 +10,11 @@ export const site = {
     { label: "FAQ", href: "/#faq" }
   ],
   hero: {
-    badge: "Discord-first, data-driven, transparent",
-    title: "Des analyses football probabilistes, directement sur Discord.",
+    badge: "FootLumen · football analytics",
+    title: "Éclaire le match par la data, directement sur Discord.",
     dynamicWords: ["Prédictions", "Combinés", "No Bet", "Confiance", "Discord"],
     subtitle:
-      "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul et une communication responsable.",
+      "FootLumen transforme les signaux football en analyses probabilistes lisibles : prédictions, combinés, confiance et No Bet assumés, avec une diffusion Discord-first.",
     primaryCta: "Rejoindre le Discord gratuit",
     secondaryCta: "Voir les abonnements",
     note:
@@ -28,11 +28,11 @@ export const site = {
   beta: {
     delayMs: 8000,
     eyebrow: "Invitation bêta fermée",
-    title: "Testez Soccer Pronos en All Access pendant 1 mois offert",
+    title: "Testez FootLumen en All Access pendant 1 mois offert",
     subtitle:
       "On ouvre un petit nombre de places pour recueillir des retours concrets avant l’ouverture publique. En candidatant, tu t’engages à partager un retour d’expérience neutre et utile afin d’améliorer le projet.",
-    badge: "1 mois All Access offert",
-    currentTesters: 8,
+    badge: "Invitation bêta fermée",
+    currentTesters: 38,
     totalTesterPlaces: 50,
     feedbackCommitment:
       "Le retour d’expérience est nécessaire pour participer à la bêta fermée : il doit rester neutre, factuel et utile. L’accès test concerne les contenus premium Discord, sans paiement sur le site.",
@@ -75,7 +75,7 @@ export const site = {
         },
         {
           title: "Combinés forcés",
-          text: "Empiler des matchs fragiles augmente l’exposition. Soccer Pronos privilégie une sélection plus stricte."
+          text: "Empiler des matchs fragiles augmente l’exposition. FootLumen privilégie une sélection plus stricte."
         },
         {
           title: "Favoris mal lus",
@@ -91,7 +91,7 @@ export const site = {
       eyebrow: "La solution",
       title: "Une méthode lisible, prudente et publiée au bon endroit.",
       description:
-        "Soccer Pronos combine analyse probabiliste, niveau de confiance, comparaison au marché et informations récentes avant diffusion sur Discord.",
+        "FootLumen combine analyse probabiliste, niveau de confiance, comparaison au marché et informations récentes avant diffusion sur Discord.",
       items: [
         {
           title: "Analyse probabiliste",
@@ -143,7 +143,7 @@ export const site = {
       eyebrow: "Pourquoi Discord ?",
       title: "Un centre de diffusion rapide, organisé et communautaire.",
       description:
-        "Discord permet de recevoir les annonces, suivre les publications premium et échanger autour du football sans transformer Soccer Pronos en application web complexe.",
+        "Discord permet de recevoir les annonces, suivre les publications premium et échanger autour du football sans transformer FootLumen en application web complexe.",
       leadTitle: "Le Discord gratuit est ouvert, mais restreint.",
       leadText:
         "Il donne accès à la communauté, aux annonces et aux informations générales. Les analyses, prédictions, combinés et contenus avancés sont réservés aux abonnés.",
@@ -158,7 +158,7 @@ export const site = {
       eyebrow: "Fonctionnalités",
       title: "Des formats utiles pour suivre le football avec plus de recul.",
       description:
-        "Soccer Pronos couvre les analyses clés, les signaux de confiance et les décisions d’abstention qui structurent une approche responsable.",
+        "FootLumen couvre les analyses clés, les signaux de confiance et les décisions d’abstention qui structurent une approche responsable.",
       items: [
         {
           title: "Prédictions 1X2",
@@ -252,7 +252,7 @@ export const site = {
         "L’absence de pick est volontaire lorsque les conditions ne sont pas bonnes : signaux contradictoires, informations manquantes, marché peu lisible ou confiance insuffisante.",
       leadTitle: "No Bet n’est pas un manque d’analyse.",
       leadText:
-        "C’est une décision éditoriale. Soccer Pronos préfère expliquer pourquoi un match est écarté plutôt que publier une sélection fragile.",
+        "C’est une décision éditoriale. FootLumen préfère expliquer pourquoi un match est écarté plutôt que publier une sélection fragile.",
       cards: [
         { title: "Prudence visible", text: "Le statut No Bet rend explicite la décision d’abstention." },
         { title: "Transparence", text: "Les limites du signal sont expliquées au lieu d’être masquées." }
@@ -321,7 +321,7 @@ export const site = {
     },
     faq: {
       eyebrow: "FAQ",
-      title: "Les réponses avant de rejoindre Soccer Pronos.",
+      title: "Les réponses avant de rejoindre FootLumen.",
       description:
         "Le modèle est volontairement simple : communauté gratuite, analyses premium sur Discord, paiement externe via Stripe.",
       items: [
@@ -343,7 +343,7 @@ export const site = {
         {
           question: "Est-ce une application mobile ?",
           answer:
-            "Non. Soccer Pronos est un service Discord-first. La landing sert à présenter le projet et à orienter vers Discord ou Stripe."
+            "Non. FootLumen est un service Discord-first. La landing sert à présenter le projet et à orienter vers Discord ou Stripe."
         },
         {
           question: "Les résultats sont-ils prévisibles à l’avance ?",
@@ -381,7 +381,7 @@ export const site = {
       eyebrow: "Jeu responsable",
       title: "Une analyse probabiliste reste une estimation.",
       description:
-        "Soccer Pronos ne promet aucun résultat. Le contenu s’adresse aux personnes majeures et doit être consulté avec modération.",
+        "FootLumen ne promet aucun résultat. Le contenu s’adresse aux personnes majeures et doit être consulté avec modération.",
       text:
         "Ne pariez jamais de l’argent que vous ne pouvez pas perdre. Faites une pause si le jeu prend trop de place, et utilisez les outils de limitation ou d’aide disponibles dans votre pays.",
       cta: "Lire la page dédiée"
@@ -395,7 +395,7 @@ export const site = {
     }
   },
   seo: {
-    title: "soccer-pronos — Analyses football probabilistes sur Discord",
+    title: "FootLumen — Analyses football probabilistes sur Discord",
     description:
       "Rejoignez une communauté football data-driven. Analyses, prédictions, combinés et signaux de confiance directement sur Discord, avec une approche transparente et responsable."
   },
@@ -410,7 +410,7 @@ export const site = {
       { label: "Conditions", href: "/conditions" },
       { label: "Confidentialité", href: "/confidentialite" },
       { label: "Jeu responsable", href: "/jeu-responsable" },
-      { label: "Contact", href: "mailto:contact@example.com" }
+      { label: "Contact", href: "/contact" }
     ]
   },
   legal: {

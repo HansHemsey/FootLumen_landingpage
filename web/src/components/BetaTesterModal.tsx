@@ -58,7 +58,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
 
     const form = new FormData(event.currentTarget);
     const payload = {
-      source: "soccer-pronos-beta-closed",
+      source: "footlumen-beta-closed",
       name: String(form.get("name") ?? "").trim(),
       email: String(form.get("email") ?? "").trim(),
       discord: String(form.get("discord") ?? "").trim(),
@@ -92,7 +92,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
     try {
       const response = await fetch(links.betaFormEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
 
@@ -124,7 +124,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
             aria-modal="true"
             aria-labelledby="beta-modal-title"
             aria-describedby="beta-modal-description"
-            className="max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-lg border border-cyan-100 bg-white p-5 shadow-glow sm:p-6"
+            className="data-panel max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-lg p-5 sm:p-6"
             initial={reducedMotion ? false : { opacity: 0, y: 28, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
@@ -132,8 +132,8 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
             onMouseDown={(event) => event.stopPropagation()}
           >
             <div className="grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
-              <aside className="relative overflow-hidden rounded-lg bg-slate-950 p-6 text-white">
-                <div className="absolute inset-0 opacity-35 pitch-lines" />
+              <aside className="dark-data-panel relative overflow-hidden rounded-lg p-6 text-white">
+                <div className="pitch-map absolute inset-4 opacity-20" />
                 <div className="relative">
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-3 py-2 text-xs font-black uppercase text-slate-950">
@@ -150,8 +150,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
                     </button>
                   </div>
 
-                  <p className="mt-8 text-sm font-black uppercase text-cyan-200">{beta.eyebrow}</p>
-                  <h2 id="beta-modal-title" className="mt-3 text-balance text-3xl font-black leading-tight sm:text-4xl">
+                  <h2 id="beta-modal-title" className="mt-8 text-balance text-3xl font-black leading-tight sm:text-4xl">
                     {beta.title}
                   </h2>
                   <p id="beta-modal-description" className="mt-4 text-sm leading-7 text-slate-300">
@@ -196,7 +195,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
                 </div>
               </aside>
 
-              <form onSubmit={onSubmit} className="space-y-5">
+              <form onSubmit={onSubmit} className="space-y-5 rounded-lg border border-slate-200 bg-white/72 p-4 sm:p-5">
                 {submitState === "success" ? (
                   <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">
                     <Sparkles className="mb-3 h-6 w-6 text-emerald-700" aria-hidden="true" />
@@ -307,7 +306,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
                       </label>
                       <label className="flex items-start gap-3 text-sm font-bold text-slate-700" htmlFor={fieldIds.feedback}>
                         <input id={fieldIds.feedback} name="feedbackCommitment" type="checkbox" required className="mt-1 h-4 w-4 rounded border-slate-300 text-signal-blue" />
-                        Je m’engage à fournir un retour d’expérience neutre, factuel et utile pour améliorer Soccer Pronos.
+                        Je m’engage à fournir un retour d’expérience neutre, factuel et utile pour améliorer FootLumen.
                       </label>
                     </div>
 
