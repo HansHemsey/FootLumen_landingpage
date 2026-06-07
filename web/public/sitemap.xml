@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://footlumen.example/</loc>
+    <loc>https://footlumen.com/</loc>
   </url>
   <url>
-    <loc>https://footlumen.example/conditions</loc>
+    <loc>https://footlumen.com/offres</loc>
   </url>
   <url>
-    <loc>https://footlumen.example/confidentialite</loc>
+    <loc>https://footlumen.com/discord</loc>
   </url>
   <url>
-    <loc>https://footlumen.example/jeu-responsable</loc>
+    <loc>https://footlumen.com/methodologie</loc>
   </url>
   <url>
-    <loc>https://footlumen.example/mentions-legales</loc>
+    <loc>https://footlumen.com/coupe-du-monde-2026</loc>
   </url>
   <url>
-    <loc>https://footlumen.example/contact</loc>
+    <loc>https://footlumen.com/glossaire</loc>
   </url>
 </urlset>

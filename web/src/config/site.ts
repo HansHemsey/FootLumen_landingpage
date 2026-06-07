@@ -4,10 +4,11 @@ export const site = {
   description:
     "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul et une communication responsable.",
   navItems: [
-    { label: "Fonctionnement", href: "/#methode" },
-    { label: "CDM 2026", href: "/#cdm-2026" },
-    { label: "Offres", href: "/#pricing" },
-    { label: "FAQ", href: "/#faq" }
+    { label: "Offres", href: "/offres" },
+    { label: "Discord", href: "/discord" },
+    { label: "Méthode", href: "/methodologie" },
+    { label: "CDM 2026", href: "/coupe-du-monde-2026" },
+    { label: "Glossaire", href: "/glossaire" }
   ],
   hero: {
     badge: "FootLumen · football analytics",
@@ -405,8 +406,12 @@ export const site = {
     notice:
       "Service destiné aux personnes majeures. Les analyses restent probabilistes et ne permettent pas de connaître l’issue d’un match à l’avance.",
     links: [
-      { label: "Discord", href: "/#discord" },
-      { label: "Offres", href: "/#pricing" },
+      { label: "Discord", href: "/discord" },
+      { label: "Offres", href: "/offres" },
+      { label: "Méthodologie", href: "/methodologie" },
+      { label: "Glossaire", href: "/glossaire" },
+      { label: "Blog", href: "/blog" },
+      { label: "CDM 2026", href: "/coupe-du-monde-2026" },
       { label: "Conditions", href: "/conditions" },
       { label: "Confidentialité", href: "/confidentialite" },
       { label: "Jeu responsable", href: "/jeu-responsable" },
