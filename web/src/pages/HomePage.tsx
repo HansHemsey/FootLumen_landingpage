@@ -7,9 +7,10 @@ import FinalCTA from "../sections/FinalCTA";
 import Hero from "../sections/Hero";
 import HowItWorks from "../sections/HowItWorks";
 import NoBetTransparency from "../sections/NoBetTransparency";
-import PositioningProof from "../sections/PositioningProof";
 import Pricing from "../sections/Pricing";
+import Problem from "../sections/Problem";
 import ResponsibleGaming from "../sections/ResponsibleGaming";
+import Solution from "../sections/Solution";
 import WhyDiscord from "../sections/WhyDiscord";
 import WorldCup2026 from "../sections/WorldCup2026";
 
@@ -19,7 +20,8 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <PositioningProof />
+        <Problem />
+        <Solution />
         <HowItWorks />
         <WhyDiscord />
         <Features />

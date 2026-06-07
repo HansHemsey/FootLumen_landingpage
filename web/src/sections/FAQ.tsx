@@ -2,14 +2,17 @@ import { HelpCircle } from "lucide-react";
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
 import { faqs } from "../config/content";
+import { site } from "../config/site";
 
 export default function FAQ() {
+  const section = site.sections.faq;
+
   return (
     <SectionShell
       id="faq"
-      eyebrow="FAQ"
-      title="Les réponses importantes avant de rejoindre."
-      description="La landing clarifie ce qui est gratuit, ce qui est premium, et ce que le produit ne prétend pas faire."
+      eyebrow={section.eyebrow}
+      title={section.title}
+      description={section.description}
     >
       <div className="mx-auto grid max-w-4xl gap-4">
         {faqs.map((faq, index) => (

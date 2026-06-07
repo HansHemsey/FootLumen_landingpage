@@ -1,14 +1,17 @@
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
 import { methodSteps } from "../config/content";
+import { site } from "../config/site";
 
 export default function HowItWorks() {
+  const section = site.sections.method;
+
   return (
     <SectionShell
       id="methode"
-      eyebrow="Comment ça marche"
-      title="Une chaîne simple : analyser, pondérer, publier ou s’abstenir."
-      description="La valeur du produit tient autant dans les analyses publiées que dans les situations écartées."
+      eyebrow={section.eyebrow}
+      title={section.title}
+      description={section.description}
     >
       <div className="relative mx-auto max-w-5xl">
         <div className="absolute left-6 top-0 hidden h-full w-px bg-gradient-to-b from-signal-blue via-signal-cyan to-pitch-500 md:block" />

@@ -2,11 +2,13 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
-const blockedParts = [
-  ["pari", "sûr"],
-  ["gain", "garanti"],
-  ["free", "money"],
-  ["méthode", "infaillible"]
+const blockedPhrases = [
+  "gain garanti",
+  "pari sûr",
+  "méthode infaillible",
+  "free money",
+  "rentabilité garantie",
+  "gagnez à coup sûr"
 ];
 
 function walk(dir) {
@@ -28,8 +30,8 @@ const failures = [];
 
 for (const file of files) {
   const content = readFileSync(file, "utf8").toLowerCase();
-  for (const parts of blockedParts) {
-    if (parts.every((part) => content.includes(part))) {
+  for (const phrase of blockedPhrases) {
+    if (content.includes(phrase)) {
       failures.push(file);
       break;
     }

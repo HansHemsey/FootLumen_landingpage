@@ -2,9 +2,11 @@ import { MessageCircle, Sparkles } from "lucide-react";
 import ButtonLink from "../components/ButtonLink";
 import Reveal from "../components/Reveal";
 import { linkOrFallback, links } from "../config/links";
+import { site } from "../config/site";
 
 export default function FinalCTA() {
   const discordHref = linkOrFallback(links.discordInvite, "#discord");
+  const section = site.sections.finalCta;
 
   return (
     <section className="relative overflow-hidden bg-slate-950 py-16 text-white sm:py-20">
@@ -14,17 +16,15 @@ export default function FinalCTA() {
           <Sparkles className="h-7 w-7" aria-hidden="true" />
         </div>
         <h2 className="text-balance text-3xl font-black leading-tight sm:text-5xl">
-          Rejoignez la communauté ou choisissez l’accès premium adapté à votre usage.
+          {section.title}
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-slate-300">
-          Commencez par le Discord gratuit pour suivre le projet, puis passez sur une offre premium si vous voulez accéder aux analyses publiées.
-        </p>
+        <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-slate-300">{section.description}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href={discordHref} variant="secondary" icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}>
-            Rejoindre le Discord
+            {section.primaryCta}
           </ButtonLink>
           <ButtonLink href="#pricing" variant="dark">
-            Voir les offres
+            {section.secondaryCta}
           </ButtonLink>
         </div>
       </Reveal>

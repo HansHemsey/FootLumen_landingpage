@@ -2,14 +2,17 @@ import { HeartHandshake, ShieldCheck } from "lucide-react";
 import ButtonLink from "../components/ButtonLink";
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
+import { site } from "../config/site";
 
 export default function ResponsibleGaming() {
+  const section = site.sections.responsible;
+
   return (
     <SectionShell
       id="responsable"
-      eyebrow="Jeu responsable"
-      title="La prudence fait partie du produit."
-      description="Soccer Pronos s’adresse uniquement aux personnes majeures et rappelle que toute analyse reste incertaine."
+      eyebrow={section.eyebrow}
+      title={section.title}
+      description={section.description}
       tone="soft"
     >
       <Reveal className="mx-auto max-w-5xl rounded-lg border border-slate-200 bg-white/82 p-6 shadow-lift">
@@ -19,17 +22,14 @@ export default function ResponsibleGaming() {
               <HeartHandshake className="h-8 w-8" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-black uppercase text-signal-blue">+18 uniquement</p>
+              <p className="text-sm font-black uppercase text-signal-blue">{site.legal.minimumAge} uniquement</p>
               <h3 className="text-2xl font-black text-slate-950">Gardez le contrôle.</h3>
             </div>
           </div>
           <div>
-            <p className="text-base leading-8 text-slate-600">
-              Les analyses ne remplacent pas votre jugement. Ne misez jamais plus que ce que vous pouvez vous permettre de perdre.
-              En cas de doute ou de perte de contrôle, faites une pause et rapprochez-vous d’un organisme d’aide adapté à votre pays.
-            </p>
+            <p className="text-base leading-8 text-slate-600">{section.text}</p>
             <ButtonLink href="/jeu-responsable" variant="secondary" icon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />} className="mt-5">
-              Lire la page dédiée
+              {section.cta}
             </ButtonLink>
           </div>
         </div>

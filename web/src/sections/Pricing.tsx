@@ -5,6 +5,7 @@ import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
 import { pricingPlans } from "../config/content";
 import { linkOrFallback, links } from "../config/links";
+import { site } from "../config/site";
 
 function hrefForPlan(variant: "free" | "standard" | "featured") {
   if (variant === "free") return linkOrFallback(links.discordInvite, "#discord");
@@ -13,12 +14,14 @@ function hrefForPlan(variant: "free" | "standard" | "featured") {
 }
 
 export default function Pricing() {
+  const section = site.sections.pricing;
+
   return (
     <SectionShell
       id="pricing"
-      eyebrow="Offres et abonnements"
-      title="Une communauté gratuite, deux accès premium simples."
-      description="Le paiement n’est pas géré par la landing : les boutons redirigent vers les liens configurés."
+      eyebrow={section.eyebrow}
+      title={section.title}
+      description={section.description}
       tone="white"
     >
       <div className="grid gap-5 lg:grid-cols-3">

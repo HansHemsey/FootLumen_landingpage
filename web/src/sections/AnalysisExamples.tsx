@@ -2,14 +2,17 @@ import MatchAnalysisCard from "../components/MatchAnalysisCard";
 import SectionShell from "../components/SectionShell";
 import Reveal from "../components/Reveal";
 import { analysisExamples } from "../config/content";
+import { site } from "../config/site";
 
 export default function AnalysisExamples() {
+  const section = site.sections.examples;
+
   return (
     <SectionShell
       id="examples"
-      eyebrow="Exemples fictifs"
-      title="Des cartes d’analyse lisibles avant de rejoindre Discord."
-      description="Ces exemples montrent le format éditorial attendu. Ils ne décrivent pas des matchs réels à jouer."
+      eyebrow={section.eyebrow}
+      title={section.title}
+      description={section.description}
     >
       <div className="grid gap-5 lg:grid-cols-3">
         {analysisExamples.map((example, index) => (

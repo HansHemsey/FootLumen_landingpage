@@ -6,7 +6,7 @@ type MatchAnalysisCardProps = {
   market: string;
   signal: string;
   confidence: number;
-  decision: string;
+  status: string;
   tags: string[];
   note: string;
 };
@@ -16,7 +16,7 @@ export default function MatchAnalysisCard({
   market,
   signal,
   confidence,
-  decision,
+  status,
   tags,
   note
 }: MatchAnalysisCardProps) {
@@ -65,7 +65,7 @@ export default function MatchAnalysisCard({
           <div className="flex items-center gap-2 rounded-lg bg-emerald-50 p-3 text-slate-700">
             <ShieldAlert className="h-4 w-4 text-pitch-700" aria-hidden="true" />
             <span>
-              Décision : <strong className="text-slate-950">{decision}</strong>
+              Statut : <strong className="text-slate-950">{status}</strong>
             </span>
           </div>
         </div>
