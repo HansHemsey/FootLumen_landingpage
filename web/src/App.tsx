@@ -9,8 +9,12 @@ const routes: Record<string, JSX.Element> = {
   "/": <HomePage />,
   "/mentions-legales": <LegalNoticePage />,
   "/confidentialite": <PrivacyPage />,
+  "/privacy": <PrivacyPage />,
   "/jeu-responsable": <ResponsibleGamingPage />,
-  "/conditions-utilisation": <TermsPage />
+  "/responsible-gambling": <ResponsibleGamingPage />,
+  "/conditions-utilisation": <TermsPage />,
+  "/conditions": <TermsPage />,
+  "/terms": <TermsPage />
 };
 
 function normalizePath(pathname: string) {

@@ -27,7 +27,7 @@ export default function ButtonLink({ children, href, variant = "primary", icon, 
       href={href}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-extrabold transition duration-200 ${variants[variant]} ${className}`}
       target={external ? "_blank" : props.target}
-      rel={external ? "noreferrer" : props.rel}
+      rel={external ? "noopener noreferrer" : props.rel}
       {...props}
     >
       {icon}

@@ -2,7 +2,7 @@ export const site = {
   name: "Soccer Pronos",
   tagline: "Des analyses football probabilistes, directement sur Discord.",
   description:
-    "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul, sans promesse de résultat.",
+    "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul et une communication responsable.",
   navItems: [
     { label: "Fonctionnement", href: "/#methode" },
     { label: "CDM 2026", href: "/#cdm-2026" },
@@ -14,7 +14,7 @@ export const site = {
     title: "Des analyses football probabilistes, directement sur Discord.",
     dynamicWords: ["Prédictions", "Combinés", "No Bet", "Confiance", "Discord"],
     subtitle:
-      "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul, sans promesse de résultat.",
+      "Prédictions, combinés, signaux de confiance et No Bet assumés. Une approche data-driven pour suivre les matchs avec plus de recul et une communication responsable.",
     primaryCta: "Rejoindre le Discord gratuit",
     secondaryCta: "Voir les abonnements",
     note:
@@ -309,9 +309,9 @@ export const site = {
             "Non. Soccer Pronos est un service Discord-first. La landing sert à présenter le projet et à orienter vers Discord ou Stripe."
         },
         {
-          question: "Les résultats sont-ils garantis ?",
+          question: "Les résultats sont-ils prévisibles à l’avance ?",
           answer:
-            "Non. Les publications sont des estimations probabilistes. Le football reste incertain et aucune analyse ne peut assurer l’issue d’un match."
+            "Non. Les publications sont des estimations probabilistes. Le football reste imprévisible et aucune analyse ne permet de connaître l’issue d’un match à l’avance."
         },
         {
           question: "Que signifie No Bet ?",
@@ -357,15 +357,20 @@ export const site = {
       secondaryCta: "Voir les offres"
     }
   },
+  seo: {
+    title: "soccer-pronos — Analyses football probabilistes sur Discord",
+    description:
+      "Rejoignez une communauté football data-driven. Analyses, prédictions, combinés et signaux de confiance directement sur Discord, avec une approche transparente et responsable."
+  },
   footer: {
     description:
       "Plateforme d’analyse football probabiliste publiée principalement sur Discord. Les contenus d’analyse sont réservés aux abonnés.",
     notice:
-      "Service destiné aux personnes majeures. Les analyses restent probabilistes et ne garantissent jamais l’issue d’un match.",
+      "Service destiné aux personnes majeures. Les analyses restent probabilistes et ne permettent pas de connaître l’issue d’un match à l’avance.",
     links: [
       { label: "Discord", href: "/#discord" },
       { label: "Offres", href: "/#pricing" },
-      { label: "Conditions", href: "/conditions-utilisation" },
+      { label: "Conditions", href: "/conditions" },
       { label: "Confidentialité", href: "/confidentialite" },
       { label: "Jeu responsable", href: "/jeu-responsable" },
       { label: "Contact", href: "mailto:contact@example.com" }

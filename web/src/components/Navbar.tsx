@@ -27,7 +27,12 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ButtonLink href={discordHref} variant="secondary" icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}>
+          <ButtonLink
+            href={discordHref}
+            variant="secondary"
+            icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+            aria-label="Rejoindre le Discord gratuit Soccer Pronos"
+          >
             Discord gratuit
           </ButtonLink>
         </div>
@@ -57,7 +62,13 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
-            <ButtonLink href={discordHref} variant="primary" icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />} className="mt-2">
+            <ButtonLink
+              href={discordHref}
+              variant="primary"
+              icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+              className="mt-2"
+              aria-label="Rejoindre le Discord gratuit Soccer Pronos"
+            >
               Discord gratuit
             </ButtonLink>
           </div>

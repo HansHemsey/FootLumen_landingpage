@@ -5,3 +5,4 @@ web/.env.local
 web/.env.*.local
 *.tsbuildinfo
 .DS_Store
+web/src/config/content 2.ts

@@ -2,6 +2,8 @@ import GradientBackground from "../components/GradientBackground";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import ScrollProgressBar from "../components/ScrollProgressBar";
+import Seo from "../components/Seo";
+import { site } from "../config/site";
 import AnalysisExamples from "../sections/AnalysisExamples";
 import FAQ from "../sections/FAQ";
 import Features from "../sections/Features";
@@ -19,6 +21,7 @@ import WorldCup2026 from "../sections/WorldCup2026";
 export default function HomePage() {
   return (
     <>
+      <Seo title={site.seo.title} description={site.seo.description} />
       <ScrollProgressBar />
       <GradientBackground />
       <Navbar />

@@ -1,6 +1,6 @@
 # Soccer Pronos Web Landing
 
-Landing page statique pour présenter Soccer Pronos et rediriger vers Discord ou les abonnements Stripe existants.
+Landing page statique pour présenter Soccer Pronos, rejoindre le Discord gratuit et rediriger vers les abonnements Stripe existants.
 
 ## Stack
 
@@ -11,9 +11,16 @@ Landing page statique pour présenter Soccer Pronos et rediriger vers Discord ou
 - Framer Motion
 - lucide-react
 
-## Configuration
+## Installation
 
-Créer un fichier `.env` à partir de `.env.example` :
+```bash
+cd web
+npm install
+```
+
+## Variables d’environnement
+
+Créer un fichier `.env` à partir de `.env.example`.
 
 ```env
 VITE_STRIPE_COMPETITION_URL=https://example.com/stripe-competition
@@ -21,16 +28,46 @@ VITE_STRIPE_ALL_ACCESS_URL=https://example.com/stripe-all-access
 VITE_DISCORD_INVITE_URL=https://discord.gg/example
 ```
 
+Les liens sont lus dans `src/config/links.ts`. Si une variable est absente, les CTA reviennent vers `#pricing` ou `#discord`.
+
 ## Commandes
 
 ```bash
-npm install
 npm run build
 npm run preview
 npm run lint:copy
 ```
 
-## Déploiement VPS
+`npm run lint:copy` vérifie que le contenu public ne contient pas de formulations interdites autour de résultats ou de rentabilité.
+
+## Pages
+
+- `/` : landing principale
+- `/conditions` et `/terms` : conditions d’utilisation
+- `/confidentialite` et `/privacy` : confidentialité
+- `/jeu-responsable` et `/responsible-gambling` : jeu responsable
+- `/mentions-legales` : mentions légales à compléter avant production
+
+## SEO
+
+Les balises principales sont dans `index.html`. Les pages React mettent aussi à jour le titre, la description, Open Graph, Twitter et canonical via `src/components/Seo.tsx`.
+
+Fichiers publics :
+
+- `public/favicon.svg`
+- `public/og-image.png`
+- `public/robots.txt`
+- `public/sitemap.xml`
+
+Le fichier `sitemap.xml` utilise un domaine placeholder `https://soccer-pronos.example`. Remplacer ce domaine par le domaine final avant la mise en production.
+
+## Déploiement statique VPS
+
+Builder le site :
+
+```bash
+npm run build
+```
 
 Servir le dossier `dist/` avec Nginx ou Caddy.
 
@@ -39,6 +76,7 @@ Nginx :
 ```nginx
 root /var/www/soccer-pronos/dist;
 index index.html;
+
 location / {
   try_files $uri $uri/ /index.html;
 }
@@ -59,4 +97,5 @@ file_server
 - Navigation clavier et focus visibles.
 - Liens Stripe et Discord configurés via variables d’environnement.
 - Pages légales accessibles depuis le footer.
-- Rappels de prudence et +18 visibles.
+- Rappels de prudence et majorité visibles.
+- Domaine final remplacé dans `public/sitemap.xml`.

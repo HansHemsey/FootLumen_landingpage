@@ -1,14 +1,16 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { execSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
-const blockedPhrases = [
-  "gain garanti",
-  "pari sûr",
-  "méthode infaillible",
-  "free money",
-  "rentabilité garantie",
-  "gagnez à coup sûr"
+const blockedPatterns = [
+  /(^|[^a-zà-ÿ])garanti(s)?([^a-zà-ÿ]|$)/i,
+  /(^|[^a-zà-ÿ])sûr(e|s|es)?([^a-zà-ÿ]|$)/i,
+  /(^|[^a-zà-ÿ])certain(e|s|es)?([^a-zà-ÿ]|$)/i,
+  /free money/i,
+  /rentabilité garantie/i,
+  /gagnez à coup sûr/i,
+  /promesses? de résultat/i
 ];
 
 function walk(dir) {
@@ -26,12 +28,31 @@ function walk(dir) {
 }
 
 const files = walk(root).filter((path) => /\.(tsx?|jsx?|html|css|md|json|svg|env)$/.test(path));
+let candidates = files;
+
+try {
+  const output = execSync("git ls-files -co --exclude-standard web", {
+    cwd: join(root, ".."),
+    encoding: "utf8"
+  });
+  const gitFiles = new Set(
+    output
+      .split("\n")
+      .filter(Boolean)
+      .map((path) => join(root, path.replace(/^web\//, "")))
+  );
+  candidates = files.filter((path) => gitFiles.has(path));
+} catch {
+  candidates = files.filter((path) => existsSync(path));
+}
+
 const failures = [];
 
-for (const file of files) {
+for (const file of candidates) {
+  if (file.endsWith("scripts/check-copy.mjs")) continue;
   const content = readFileSync(file, "utf8").toLowerCase();
-  for (const phrase of blockedPhrases) {
-    if (content.includes(phrase)) {
+  for (const pattern of blockedPatterns) {
+    if (pattern.test(content)) {
       failures.push(file);
       break;
     }

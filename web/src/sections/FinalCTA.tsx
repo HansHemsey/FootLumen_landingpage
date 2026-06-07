@@ -20,7 +20,12 @@ export default function FinalCTA() {
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-8 text-slate-300">{section.description}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href={discordHref} variant="secondary" icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}>
+          <ButtonLink
+            href={discordHref}
+            variant="secondary"
+            icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+            aria-label={section.primaryCta}
+          >
             {section.primaryCta}
           </ButtonLink>
           <ButtonLink href="#pricing" variant="dark">
