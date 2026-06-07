@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/opt/soccer-pronos}"
+APP_DIR="${APP_DIR:-/opt/footlumen-landing}"
 WEB_DIR="${WEB_DIR:-$APP_DIR/web}"
 BUILD_DIR="${BUILD_DIR:-$WEB_DIR/dist}"
-WWW_DIR="${WWW_DIR:-/var/www/soccer-pronos}"
+WWW_DIR="${WWW_DIR:-/var/www/footlumen}"
 BACKUP_ROOT="${BACKUP_ROOT:-${WWW_DIR}.backups}"
 
 timestamp="$(date +%Y%m%d-%H%M%S)"

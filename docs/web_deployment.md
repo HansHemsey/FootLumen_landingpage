@@ -1,22 +1,24 @@
 # Déploiement statique de la landing FootLumen
 
-Ce guide décrit le déploiement de la landing `web/` sur un VPS sans toucher à l'application principale Soccer Pronos. Le site est buildé en statique avec Vite puis servi par Nginx depuis `/var/www/soccer-pronos`.
+Ce guide décrit le déploiement de la landing `web/` sur un VPS sans toucher à l'application principale Soccer Pronos. Le site est buildé en statique avec Vite puis servi par Nginx depuis `/var/www/footlumen`.
 
 La landing ne lance pas l'application Python, ne modifie pas les crons, ne touche pas aux modèles, à la DB ou au bot Discord, et ne contient pas de secret. Les variables `VITE_*` sont publiques et intégrées au build frontend.
 
 ## Architecture VPS
 
 ```txt
-/opt/soccer-pronos
+/opt/footlumen-landing
   web/                         # source de la landing
   scripts/deploy_web_static.sh # script de build + sync statique
   deploy/nginx/                # exemples de configuration
 
-/var/www/soccer-pronos         # build statique servi par Nginx
-/var/www/soccer-pronos.backups # backups automatiques des anciens builds
+/var/www/footlumen         # build statique servi par Nginx
+/var/www/footlumen.backups # backups automatiques des anciens builds
 ```
 
-L'application principale peut rester dans `/opt/soccer-pronos` avec ses services existants. Le déploiement web utilise uniquement le dossier `web/` et la cible `/var/www/soccer-pronos`.
+L'application principale peut rester dans son dossier existant avec ses services, crons et modèles. Le déploiement web utilise uniquement le repo landing et la cible `/var/www/footlumen`.
+
+Si le VPS utilise déjà `/var/www/soccer-pronos`, il est possible de continuer temporairement avec `WWW_DIR=/var/www/soccer-pronos`. La cible recommandée pour les nouveaux déploiements est `/var/www/footlumen`.
 
 ## Prérequis VPS
 
@@ -39,17 +41,17 @@ rsync --version
 Créer le dossier statique et donner les droits à l'utilisateur de déploiement, si nécessaire :
 
 ```bash
-sudo mkdir -p /var/www/soccer-pronos
-sudo chown -R "$USER":www-data /var/www/soccer-pronos
-sudo chmod -R 775 /var/www/soccer-pronos
+sudo mkdir -p /var/www/footlumen /var/www/footlumen.backups
+sudo chown -R "$USER":www-data /var/www/footlumen /var/www/footlumen.backups
+sudo chmod -R 775 /var/www/footlumen /var/www/footlumen.backups
 ```
 
 ## Variables d'environnement
 
-Créer le fichier `/opt/soccer-pronos/web/.env` à partir de `web/.env.example` :
+Créer le fichier `/opt/footlumen-landing/web/.env` à partir de `web/.env.example` :
 
 ```bash
-cd /opt/soccer-pronos/web
+cd /opt/footlumen-landing/web
 cp .env.example .env
 nano .env
 ```
@@ -67,6 +69,8 @@ VITE_STRIPE_BUNDESLIGA_URL=https://example.com/stripe-bundesliga
 VITE_STRIPE_SERIE_A_URL=https://example.com/stripe-serie-a
 VITE_BETA_FORM_ENDPOINT=https://example.com/beta-form-endpoint
 VITE_CONTACT_FORM_ENDPOINT=https://example.com/contact-form-endpoint
+VITE_ANALYTICS_ENABLED=false
+VITE_PLAUSIBLE_DOMAIN=footlumen.com
 ```
 
 Important : `VITE_STRIPE_COMPETITION_URL` n'est pas utilisé par la landing actuelle. L'offre Compétition unique ouvre une modale et utilise une URL Stripe dédiée par championnat.
@@ -78,15 +82,16 @@ Ne pas stocker de clé secrète Stripe dans `.env`. Les liens Stripe Checkout pu
 Build depuis le VPS :
 
 ```bash
-cd /opt/soccer-pronos/web
+cd /opt/footlumen-landing/web
 npm ci
 npm run build
+npm run check:seo
 ```
 
 La sortie est générée dans :
 
 ```txt
-/opt/soccer-pronos/web/dist
+/opt/footlumen-landing/web/dist
 ```
 
 Build local possible :
@@ -95,7 +100,7 @@ Build local possible :
 cd web
 npm ci
 npm run build
-rsync -a --delete dist/ user@example.com:/var/www/soccer-pronos/
+rsync -a --delete dist/ user@example.com:/var/www/footlumen/
 ```
 
 ## Déploiement avec le script
@@ -103,7 +108,7 @@ rsync -a --delete dist/ user@example.com:/var/www/soccer-pronos/
 Depuis la racine du repo sur le VPS :
 
 ```bash
-cd /opt/soccer-pronos
+cd /opt/footlumen-landing
 bash scripts/deploy_web_static.sh
 ```
 
@@ -111,8 +116,8 @@ Le script :
 
 - installe les dépendances frontend avec `npm ci` si `package-lock.json` existe, sinon `npm install` ;
 - lance `npm run build` ;
-- sauvegarde l'ancien contenu de `/var/www/soccer-pronos` dans `/var/www/soccer-pronos.backups/<timestamp>` ;
-- synchronise `web/dist/` vers `/var/www/soccer-pronos` avec `rsync --delete` ;
+- sauvegarde l'ancien contenu de `/var/www/footlumen` dans `/var/www/footlumen.backups/<timestamp>` ;
+- synchronise `web/dist/` vers `/var/www/footlumen` avec `rsync --delete` ;
 - ne relance pas l'app Python ;
 - ne modifie pas les crons ;
 - ne redémarre pas Nginx automatiquement.
@@ -120,7 +125,7 @@ Le script :
 Chemins personnalisables :
 
 ```bash
-APP_DIR=/opt/soccer-pronos WWW_DIR=/var/www/soccer-pronos bash scripts/deploy_web_static.sh
+APP_DIR=/opt/footlumen-landing WWW_DIR=/var/www/footlumen bash scripts/deploy_web_static.sh
 ```
 
 ## Configuration Nginx
@@ -128,14 +133,14 @@ APP_DIR=/opt/soccer-pronos WWW_DIR=/var/www/soccer-pronos bash scripts/deploy_we
 Copier l'exemple :
 
 ```bash
-sudo cp /opt/soccer-pronos/deploy/nginx/soccer-pronos.conf.example /etc/nginx/sites-available/soccer-pronos
-sudo nano /etc/nginx/sites-available/soccer-pronos
+sudo cp /opt/footlumen-landing/deploy/nginx/footlumen.conf.example /etc/nginx/sites-available/footlumen
+sudo nano /etc/nginx/sites-available/footlumen
 ```
 
 Remplacer :
 
 ```nginx
-server_name example.com www.example.com;
+server_name footlumen.com www.footlumen.com;
 ```
 
 par le domaine final.
@@ -143,7 +148,7 @@ par le domaine final.
 Activer le site :
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/soccer-pronos /etc/nginx/sites-enabled/soccer-pronos
+sudo ln -s /etc/nginx/sites-available/footlumen /etc/nginx/sites-enabled/footlumen
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -155,7 +160,7 @@ Cette configuration sert uniquement des fichiers statiques. Elle ne contient auc
 Après avoir pointé les DNS du domaine vers l'IP du VPS :
 
 ```bash
-sudo certbot --nginx -d example.com -d www.example.com
+sudo certbot --nginx -d footlumen.com -d www.footlumen.com
 ```
 
 Vérifier le renouvellement automatique :
@@ -169,11 +174,13 @@ sudo certbot renew --dry-run
 Headers HTTP :
 
 ```bash
-curl -I https://example.com
-curl -I https://example.com/conditions
+curl -I https://footlumen.com
+curl -I https://footlumen.com/sitemap.xml
+curl -I https://footlumen.com/offres
+curl -I https://footlumen.com/conditions
 ```
 
-Pour tester le cache des assets, utiliser un vrai fichier généré dans `/var/www/soccer-pronos/assets/`.
+Pour tester le cache des assets, utiliser un vrai fichier généré dans `/var/www/footlumen/assets/`.
 
 Nginx :
 
@@ -190,18 +197,28 @@ Tests manuels :
 - vérifier la modale Compétition unique et chaque lien Stripe ;
 - vérifier la popup bêta ;
 - vérifier le formulaire de contact ;
-- vérifier les pages légales ;
+- vérifier les pages légales, business, glossaire et blog ;
 - vérifier qu'aucune URL sensible ou clé secrète n'est visible dans le repo.
 
-Avant la mise en production finale, remplacer le domaine placeholder dans `web/public/sitemap.xml`.
+Le sitemap final est généré par le build dans `web/dist/sitemap.xml`.
+
+## Search Console
+
+Après la mise en ligne HTTPS, suivre la checklist dédiée :
+
+```txt
+docs/search_console.md
+```
+
+Elle couvre la propriété domaine `footlumen.com`, la vérification DNS, la soumission du sitemap, les premières demandes d'indexation et Bing Webmaster Tools.
 
 ## Logs
 
 Logs du site Nginx :
 
 ```bash
-sudo tail -f /var/log/nginx/soccer-pronos.access.log
-sudo tail -f /var/log/nginx/soccer-pronos.error.log
+sudo tail -f /var/log/nginx/footlumen.access.log
+sudo tail -f /var/log/nginx/footlumen.error.log
 ```
 
 Logs globaux Nginx si besoin :
@@ -216,13 +233,13 @@ sudo tail -f /var/log/nginx/error.log
 Lister les backups :
 
 ```bash
-ls -lah /var/www/soccer-pronos.backups
+ls -lah /var/www/footlumen.backups
 ```
 
 Restaurer un backup :
 
 ```bash
-sudo rsync -a --delete /var/www/soccer-pronos.backups/20260607-153000/ /var/www/soccer-pronos/
+sudo rsync -a --delete /var/www/footlumen.backups/20260607-153000/ /var/www/footlumen/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -234,7 +251,7 @@ Adapter le timestamp au backup à restaurer.
 Procédure standard :
 
 ```bash
-cd /opt/soccer-pronos
+cd /opt/footlumen-landing
 git pull
 bash scripts/deploy_web_static.sh
 sudo nginx -t

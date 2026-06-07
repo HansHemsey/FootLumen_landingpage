@@ -4,11 +4,20 @@ import { join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
 const blockedPatterns = [
+  /pari\s+s[uû]r/i,
+  /gain\s+garanti/i,
   /(^|[^a-zà-ÿ])garanti(s)?([^a-zà-ÿ]|$)/i,
   /(^|[^a-zà-ÿ])sûr(e|s|es)?([^a-zà-ÿ]|$)/i,
   /(^|[^a-zà-ÿ])certain(e|s|es)?([^a-zà-ÿ]|$)/i,
   /free money/i,
+  /argent facile/i,
   /rentabilité garantie/i,
+  /ticket\s+s[uû]r/i,
+  /vip betting/i,
+  /bookmaker killer/i,
+  /casino/i,
+  /jackpot/i,
+  /m[eé]thode infaillible/i,
   /gagnez à coup sûr/i,
   /promesses? de résultat/i
 ];
@@ -27,12 +36,14 @@ function walk(dir) {
   });
 }
 
-const files = walk(root).filter((path) => /\.(tsx?|jsx?|html|css|md|json|svg|env)$/.test(path));
+const repoRoot = join(root, "..");
+const docsRoot = join(repoRoot, "docs");
+const files = [...walk(root), ...(existsSync(docsRoot) ? walk(docsRoot) : [])].filter((path) => /\.(tsx?|jsx?|html|css|md|json|svg|env)$/.test(path));
 let candidates = files;
 
 try {
   const output = execSync("git ls-files -co --exclude-standard web", {
-    cwd: join(root, ".."),
+    cwd: repoRoot,
     encoding: "utf8"
   });
   const gitFiles = new Set(
@@ -41,7 +52,7 @@ try {
       .filter(Boolean)
       .map((path) => join(root, path.replace(/^web\//, "")))
   );
-  candidates = files.filter((path) => gitFiles.has(path));
+  candidates = files.filter((path) => gitFiles.has(path) || path.startsWith(docsRoot));
 } catch {
   candidates = files.filter((path) => existsSync(path));
 }

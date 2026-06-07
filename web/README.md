@@ -47,9 +47,11 @@ Les liens sont lus dans `src/config/links.ts`. Si une variable est absente, les 
 npm run build
 npm run preview
 npm run lint:copy
+npm run check:seo
 ```
 
 `npm run lint:copy` vérifie que le contenu public ne contient pas de formulations interdites autour de résultats ou de rentabilité.
+`npm run check:seo` vérifie que le build statique contient du HTML pré-rendu, un canonical absolu, du JSON-LD et le sitemap final.
 
 ## Pages
 
@@ -74,24 +76,27 @@ Fichiers publics :
 - `public/robots.txt`
 - `public/sitemap.xml`
 
-Le fichier `sitemap.xml` utilise un domaine placeholder `https://footlumen.example`. Remplacer ce domaine par le domaine final avant la mise en production.
+Le fichier `sitemap.xml` est généré au build avec le domaine `https://footlumen.com`.
 
 ## Déploiement statique VPS
 
 Le guide complet est disponible dans `../docs/web_deployment.md`.
 
-Builder le site depuis `web/` :
+La checklist Search Console est disponible dans `../docs/search_console.md`.
+
+Builder le site depuis `web/`. Le build génère des routes HTML pré-rendues dans `dist/` :
 
 ```bash
 npm run build
+npm run check:seo
 ```
 
-Servir le contenu de `dist/` depuis `/var/www/soccer-pronos`.
+Servir le contenu de `dist/` depuis `/var/www/footlumen`.
 
 Extrait Nginx :
 
 ```nginx
-root /var/www/soccer-pronos;
+root /var/www/footlumen;
 index index.html;
 
 location / {
@@ -99,7 +104,7 @@ location / {
 }
 ```
 
-Un exemple prêt à adapter existe dans `../deploy/nginx/soccer-pronos.conf.example`.
+Un exemple prêt à adapter existe dans `../deploy/nginx/footlumen.conf.example`.
 
 ## Vérifications avant production
 
