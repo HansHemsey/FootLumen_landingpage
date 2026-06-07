@@ -1,34 +1,40 @@
 import { useMemo } from "react";
-import ContactPage from "./pages/ContactPage";
-import HomePage from "./pages/HomePage";
-import LegalNoticePage from "./pages/LegalNoticePage";
-import PrivacyPage from "./pages/PrivacyPage";
-import ResponsibleGamingPage from "./pages/ResponsibleGamingPage";
-import TermsPage from "./pages/TermsPage";
+import Seo from "./components/Seo";
+import NotFoundPage from "./pages/NotFoundPage";
+import { getRoute } from "./routes";
+import { normalizePath } from "./seo/meta";
 
-const routes: Record<string, JSX.Element> = {
-  "/": <HomePage />,
-  "/contact": <ContactPage />,
-  "/mentions-legales": <LegalNoticePage />,
-  "/confidentialite": <PrivacyPage />,
-  "/privacy": <PrivacyPage />,
-  "/jeu-responsable": <ResponsibleGamingPage />,
-  "/responsible-gambling": <ResponsibleGamingPage />,
-  "/conditions-utilisation": <TermsPage />,
-  "/conditions": <TermsPage />,
-  "/terms": <TermsPage />
+type AppProps = {
+  path?: string;
 };
 
-function normalizePath(pathname: string) {
-  if (pathname.length > 1 && pathname.endsWith("/")) {
-    return pathname.slice(0, -1);
-  }
-
-  return pathname;
+function browserPath() {
+  if (typeof window === "undefined") return "/";
+  return window.location.pathname;
 }
 
-export default function App() {
-  const path = useMemo(() => normalizePath(window.location.pathname), []);
+export default function App({ path }: AppProps) {
+  const currentPath = useMemo(() => normalizePath(path ?? browserPath()), [path]);
+  const route = getRoute(currentPath);
 
-  return routes[path] ?? <HomePage />;
+  if (!route) {
+    return (
+      <>
+        <Seo
+          title="Page introuvable — FootLumen"
+          description="La page demandée n’existe pas. Retournez vers l’accueil FootLumen, la méthodologie ou les offres."
+          path="/404"
+          noindex
+        />
+        <NotFoundPage />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Seo {...route.seo} />
+      {route.element}
+    </>
+  );
 }
