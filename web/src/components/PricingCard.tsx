@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import ButtonLink from "./ButtonLink";
 
@@ -37,11 +37,12 @@ export default function PricingCard({
   onAction
 }: PricingCardProps) {
   const featured = variant === "featured";
+  const reducedMotion = useReducedMotion();
 
   return (
     <motion.article
       className={`signal-line relative flex h-full flex-col overflow-hidden rounded-lg p-6 transition-colors ${styles[variant]}`}
-      whileHover={{ y: -5 }}
+      whileHover={reducedMotion ? undefined : { y: -5 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
     >
       {featured ? <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 via-blue-400 to-emerald-300" /> : null}
@@ -80,13 +81,21 @@ export default function PricingCard({
         <button
           type="button"
           className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lift transition duration-200 hover:-translate-y-0.5 hover:border-signal-cyan hover:bg-white"
-          onClick={onAction}
+          onClick={() => {
+            onAction();
+          }}
           aria-label={cta}
         >
           {cta}
         </button>
       ) : (
-        <ButtonLink href={href} variant={featured ? "dark" : "secondary"} className="mt-7 w-full" aria-label={cta}>
+        <ButtonLink
+          href={href}
+          variant={featured ? "dark" : "secondary"}
+          className="mt-7 w-full"
+          aria-label={cta}
+          trackingEvent={variant === "free" ? "click_discord" : variant === "featured" ? "click_stripe_all_access" : undefined}
+        >
           {cta}
         </ButtonLink>
       )}

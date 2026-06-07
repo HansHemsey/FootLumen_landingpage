@@ -6,14 +6,17 @@ import ButtonLink from "./ButtonLink";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const discordHref = linkOrFallback(links.discordInvite, "/#discord");
+  const discordHref = linkOrFallback(links.discordInvite, "/discord");
 
   return (
     <header className="sticky top-0 z-50 border-b border-cyan-100/80 bg-white/[0.86] backdrop-blur-xl">
+      <a href="#main-content" className="skip-link">
+        Aller au contenu
+      </a>
       <nav className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
         <a href="/" className="flex items-center gap-3 font-black text-slate-950" aria-label="Accueil FootLumen">
           <img src="/brand/symbol.svg" alt="" className="h-10 w-10 shrink-0 sm:hidden" aria-hidden="true" />
-          <img src="/brand/logo-horizontal.svg" alt="FootLumen" className="hidden h-9 w-auto sm:block" />
+          <img src="/brand/logo-horizontal.svg" alt="FootLumen" className="hidden h-9 w-auto sm:block" width="190" height="36" />
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -38,6 +41,7 @@ export default function Navbar() {
             variant="secondary"
             icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
             aria-label="Rejoindre le Discord gratuit FootLumen"
+            trackingEvent="click_discord"
           >
             Discord gratuit
           </ButtonLink>
@@ -83,6 +87,7 @@ export default function Navbar() {
               icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
               className="mt-2"
               aria-label="Rejoindre le Discord gratuit FootLumen"
+              trackingEvent="click_discord"
             >
               Discord gratuit
             </ButtonLink>

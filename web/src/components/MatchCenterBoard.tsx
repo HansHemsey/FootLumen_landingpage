@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Activity, Bell, Goal, Hash, RadioTower, ShieldAlert, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
 import ConfidenceMeter from "./ConfidenceMeter";
 
 const probabilities = [
@@ -17,11 +18,16 @@ const liveEvents = [
 
 export default function MatchCenterBoard() {
   const reducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <motion.div
       className="dark-data-panel signal-line relative overflow-hidden rounded-lg p-4 text-white sm:p-5 lg:p-6"
-      initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+      initial={!mounted || reducedMotion ? false : { opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
     >

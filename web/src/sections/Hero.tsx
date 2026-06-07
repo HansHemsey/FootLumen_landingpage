@@ -11,25 +11,31 @@ import { site } from "../config/site";
 
 function DynamicWord({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return undefined;
     if (reducedMotion) return undefined;
     const interval = window.setInterval(() => {
       setIndex((current) => (current + 1) % words.length);
     }, 1900);
 
     return () => window.clearInterval(interval);
-  }, [reducedMotion, words.length]);
+  }, [mounted, reducedMotion, words.length]);
 
   return (
     <span className="relative inline-flex min-w-[9.5rem] items-center overflow-hidden rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-1 text-signal-blue">
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}
-          initial={reducedMotion ? false : { y: 18, opacity: 0 }}
+          initial={!mounted || reducedMotion ? false : { y: 18, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={reducedMotion ? undefined : { y: -18, opacity: 0 }}
+          exit={!mounted || reducedMotion ? undefined : { y: -18, opacity: 0 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
         >
           {words[index]}

@@ -39,6 +39,8 @@ export default function WhyDiscord() {
             src="/brand/discord-banner-branded.svg"
             alt="Bannière Discord FootLumen"
             className="mt-6 aspect-video w-full rounded-lg border border-slate-200 object-cover"
+            loading="lazy"
+            decoding="async"
           />
         </Reveal>
 

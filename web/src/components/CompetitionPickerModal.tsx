@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Trophy, X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { trackEvent } from "../analytics/tracking";
 import { linkOrFallback, links } from "../config/links";
 
 type CompetitionPickerModalProps = {
@@ -9,13 +10,40 @@ type CompetitionPickerModalProps = {
 };
 
 export default function CompetitionPickerModal({ open, onClose }: CompetitionPickerModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!open) return undefined;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
+    closeButtonRef.current?.focus();
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onClose, open]);
@@ -32,6 +60,7 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
           onMouseDown={onClose}
         >
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="competition-picker-title"
@@ -54,6 +83,7 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
                 </p>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 hover:text-slate-950"
                 onClick={onClose}
@@ -85,6 +115,7 @@ export default function CompetitionPickerModal({ open, onClose }: CompetitionPic
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
                       aria-label={`S’abonner à ${competition.name} via Stripe`}
+                      onClick={() => trackEvent("click_stripe_competition", { competition: competition.name })}
                     >
                       S’abonner
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />

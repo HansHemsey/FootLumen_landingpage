@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { forwardRef, type ReactNode } from "react";
 import Reveal from "./Reveal";
 
 type SectionShellProps = {
@@ -16,9 +16,12 @@ const toneClass = {
   white: "bg-white/64"
 };
 
-export default function SectionShell({ id, eyebrow, title, description, children, tone = "default" }: SectionShellProps) {
+const SectionShell = forwardRef<HTMLElement, SectionShellProps>(function SectionShell(
+  { id, eyebrow, title, description, children, tone = "default" },
+  ref
+) {
   return (
-    <section id={id} className={`relative overflow-hidden border-t border-slate-200/70 py-16 sm:py-20 lg:py-24 ${toneClass[tone]}`}>
+    <section ref={ref} id={id} className={`relative overflow-hidden border-t border-slate-200/70 py-16 sm:py-20 lg:py-24 ${toneClass[tone]}`}>
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10 grid gap-5 sm:mb-14 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
           {eyebrow ? (
@@ -38,4 +41,6 @@ export default function SectionShell({ id, eyebrow, title, description, children
       </div>
     </section>
   );
-}
+});
+
+export default SectionShell;

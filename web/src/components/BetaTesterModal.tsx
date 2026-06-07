@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Gift, LockKeyhole, Send, Sparkles, X } from "lucide-react";
-import { type FormEvent, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { links } from "../config/links";
 import { site } from "../config/site";
 
@@ -16,6 +16,8 @@ const requiredError = "Ce champ est requis pour candidater.";
 
 export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTesterModalProps) {
   const reducedMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [error, setError] = useState("");
   const selectedCompetitions = ["All Access"];
@@ -41,9 +43,33 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
     if (!open) return undefined;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
+    closeButtonRef.current?.focus();
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [onClose, open]);
@@ -120,6 +146,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
           onMouseDown={onClose}
         >
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="beta-modal-title"
@@ -141,6 +168,7 @@ export default function BetaTesterModal({ open, onClose, onSubmitted }: BetaTest
                       {beta.badge}
                     </span>
                     <button
+                      ref={closeButtonRef}
                       type="button"
                       className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.08] text-white transition hover:bg-white/[0.14]"
                       onClick={onClose}
