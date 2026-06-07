@@ -78,18 +78,20 @@ Le fichier `sitemap.xml` utilise un domaine placeholder `https://footlumen.examp
 
 ## Déploiement statique VPS
 
-Builder le site :
+Le guide complet est disponible dans `../docs/web_deployment.md`.
+
+Builder le site depuis `web/` :
 
 ```bash
 npm run build
 ```
 
-Servir le dossier `dist/` avec Nginx ou Caddy.
+Servir le contenu de `dist/` depuis `/var/www/soccer-pronos`.
 
-Nginx :
+Extrait Nginx :
 
 ```nginx
-root /var/www/footlumen/dist;
+root /var/www/soccer-pronos;
 index index.html;
 
 location / {
@@ -97,13 +99,7 @@ location / {
 }
 ```
 
-Caddy :
-
-```caddyfile
-root * /var/www/footlumen/dist
-try_files {path} /index.html
-file_server
-```
+Un exemple prêt à adapter existe dans `../deploy/nginx/soccer-pronos.conf.example`.
 
 ## Vérifications avant production
 
