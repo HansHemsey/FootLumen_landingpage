@@ -11,12 +11,12 @@
     "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.0.2",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "vite": "^6.0.7"
+    "vite": "^8.0.16"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
